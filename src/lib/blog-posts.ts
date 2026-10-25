@@ -304,7 +304,7 @@ export const blogPosts: BlogPost[] = [
     author: "Wanky Technologies",
     excerpt:
       "Building a technology company takes more than shipping code. This week, we look at the systems connecting our products to people and supporting more reliable operations.",
-    status: "Scheduled",
+    status: "Published",
     updateNumber: "Week 40",
     intro: [
       "Building a technology company is often presented as a simple process: come up with an idea, build a product, launch it, and find customers. The reality is more complicated.",
