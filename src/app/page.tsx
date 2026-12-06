@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import DemoPanel from "@/components/DemoPanel";
 import { 
@@ -78,93 +79,32 @@ export default function Home() {
       <section className="relative isolate min-h-[680px] overflow-hidden bg-[#08080A] text-white sm:min-h-[740px]">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/wanky-hero.png')" }}
-        />
-
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#08080A] via-[#08080A]/90 to-[#08080A]/15"
-        />
-
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#08080A]/90 via-transparent to-[#08080A]/20"
-        />
-
-        {/* WANKY NETWORK VISUAL */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] overflow-hidden lg:block"
+          className="absolute inset-0 lg:left-[38%]"
         >
-          <svg
-            viewBox="0 0 760 760"
-            preserveAspectRatio="xMidYMid meet"
-            className="h-full w-full"
-            fill="none"
-          >
-            <defs>
-              <radialGradient id="networkGlow">
-                <stop offset="0%" stopColor="#FF4D94" stopOpacity="0.22" />
-                <stop offset="100%" stopColor="#FF4D94" stopOpacity="0" />
-              </radialGradient>
-              <linearGradient id="networkLine" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#FF4D94" stopOpacity="0.05" />
-                <stop offset="50%" stopColor="#FF4D94" stopOpacity="0.8" />
-                <stop offset="100%" stopColor="#E4E4E7" stopOpacity="0.12" />
-              </linearGradient>
-            </defs>
-
-            <circle cx="420" cy="380" r="300" fill="url(#networkGlow)" />
-
-            <g stroke="url(#networkLine)" strokeWidth="1">
-              <path d="M380 60 L520 145 L650 105 L700 245 L610 350 L680 480 L560 625 L420 680 L300 590 L155 625 L90 470 L145 330 L70 195 L210 115 Z" />
-              <path d="M380 60 L420 270 L520 145 L480 390 L650 105" />
-              <path d="M70 195 L300 280 L145 330 L350 430 L90 470" />
-              <path d="M210 115 L300 280 L420 270 L610 350 L480 390 L680 480" />
-              <path d="M155 625 L350 430 L420 680 L480 390 L560 625" />
-              <path d="M300 590 L350 430 L610 350" />
-              <path d="M420 270 L350 430 L420 520 L560 625" />
-              <path d="M300 280 L480 390 L420 520 L300 590" />
-              <path d="M210 115 L420 270 L700 245" />
-              <path d="M145 330 L300 590" />
-            </g>
-
-            <g stroke="#FF4D94" strokeOpacity="0.38" strokeWidth="1.5">
-              <path d="M300 280 L420 270 L480 390 L350 430 Z" />
-              <path d="M420 270 L610 350 L480 390" />
-              <path d="M350 430 L420 520 L480 390" />
-            </g>
-
-            <g fill="#FF4D94">
-              {[
-                [380, 60], [520, 145], [650, 105], [700, 245],
-                [610, 350], [680, 480], [560, 625], [420, 680],
-                [300, 590], [155, 625], [90, 470], [145, 330],
-                [70, 195], [210, 115], [420, 270], [300, 280],
-                [480, 390], [350, 430], [420, 520],
-              ].map(([cx, cy], i) => (
-                <circle key={i} cx={cx} cy={cy} r={i > 13 ? 4 : 2.5}>
-                  {i % 3 === 0 && (
-                    <animate
-                      attributeName="opacity"
-                      values="0.45;1;0.45"
-                      dur={`${2 + (i % 4)}s`}
-                      repeatCount="indefinite"
-                    />
-                  )}
-                </circle>
-              ))}
-            </g>
-
-            <g fill="#F9A8D4" opacity="0.7">
-              <circle cx="420" cy="270" r="7" />
-              <circle cx="480" cy="390" r="5" />
-              <circle cx="350" cy="430" r="5" />
-            </g>
-          </svg>
+          <Image
+            src="/images/1122803750864040291.jpg"
+            alt=""
+            fill
+            preload
+            sizes="(min-width: 1024px) 62vw, 100vw"
+            className="object-cover object-[50%_60%]"
+          />
         </div>
 
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_54%,rgba(34,211,238,0.16),transparent_52%)]"
+        />
+
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#08080A] via-[#08080A]/85 to-[#08080A]/25"
+        />
+
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#08080A]/75 via-transparent to-[#08080A]/20"
+        />
 
         <div className="relative mx-auto flex min-h-[680px] max-w-7xl items-center px-6 py-20 sm:min-h-[740px] lg:py-28">
           <motion.div
