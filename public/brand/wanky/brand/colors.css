@@ -1,0 +1,14 @@
+:root {
+  --wanky-pink: #F5A6C8;
+  --wanky-coral: #F5B8AE;
+  --wanky-purple: #C5A9F5;
+  --wanky-sky-blue: #A8BFFF;
+  --wanky-mint: #91E3C0;
+  --wanky-white: #FFFFFF;
+  --wanky-near-black: #121212;
+  --wanky-charcoal: #1F1F23;
+  --wanky-slate: #A1A1AA;
+  --wanky-spectrum: linear-gradient(105deg, var(--wanky-mint) 0%, var(--wanky-sky-blue) 25%, var(--wanky-purple) 50%, var(--wanky-pink) 75%, var(--wanky-coral) 100%);
+}
+
+/* Provisional web implementation values. Final master-logo approval is still pending. */
