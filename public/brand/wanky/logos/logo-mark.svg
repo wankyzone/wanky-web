@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" role="img" aria-labelledby="title desc">
+  <title id="title">Wanky symbol</title>
+  <desc id="desc">A rounded geometric W with a five-colour pastel gradient.</desc>
+  <defs>
+    <linearGradient id="wanky-spectrum" x1="18" y1="88" x2="182" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#91E3C0"/>
+      <stop offset="0.25" stop-color="#A8BFFF"/>
+      <stop offset="0.50" stop-color="#C5A9F5"/>
+      <stop offset="0.75" stop-color="#F5A6C8"/>
+      <stop offset="1" stop-color="#F5B8AE"/>
+    </linearGradient>
+  </defs>
+  <path d="M30 20 V84 L100 34 L170 84 V20" fill="none" stroke="url(#wanky-spectrum)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

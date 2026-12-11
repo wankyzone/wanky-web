@@ -14,7 +14,13 @@ export const metadata: Metadata = {
   title: "Wanky Technologies — Software, Products & Infrastructure",
   description: "Wanky Technologies builds software products, operational systems, and infrastructure.",
   icons: {
-    icon: "/favicon.ico", // Ensure you've uploaded the favicon.io assets
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+    ],
   },
 };
 
@@ -25,7 +31,7 @@ function Nav() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center gap-2 group">
           <WankyMark size={28} />
-          <span className="text-sm font-bold tracking-tighter uppercase group-hover:text-[#FF4D94] transition-colors">
+          <span className="text-sm font-bold tracking-tighter uppercase group-hover:text-[var(--wanky-pink)] transition-colors">
             Wanky
           </span>
         </Link>
@@ -37,8 +43,8 @@ function Nav() {
             </Link>
             <div className="invisible absolute left-0 top-full z-50 w-60 translate-y-2 pt-3 opacity-0 transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
               <div className="rounded-2xl border border-slate-100 bg-white p-2 shadow-xl">
-                <Link href="/platform" className="block rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#D92D78]">ERS Platform</Link>
-                <Link href="/classroom" className="block rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#D92D78]">Wanky Classroom</Link>
+                <Link href="/platform" className="block rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[var(--wanky-pink)]">ERS Platform</Link>
+                <Link href="/classroom" className="block rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[var(--wanky-pink)]">Wanky Classroom</Link>
               </div>
             </div>
           </div>
@@ -48,9 +54,9 @@ function Nav() {
             </button>
             <div className="invisible absolute left-0 top-full z-50 w-60 translate-y-2 pt-3 opacity-0 transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
               <div className="rounded-2xl border border-slate-100 bg-white p-2 shadow-xl">
-                <Link href="/ai" className="block rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#D92D78]">Wanky AI</Link>
-                <Link href="/contact" className="block rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#D92D78]">Wanky Protect</Link>
-                <Link href="/contact" className="block rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#D92D78]">Software &amp; Engineering</Link>
+                <Link href="/ai" className="block rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[var(--wanky-pink)]">Wanky AI</Link>
+                <Link href="/contact" className="block rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[var(--wanky-pink)]">Wanky Protect</Link>
+                <Link href="/contact" className="block rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[var(--wanky-pink)]">Software &amp; Engineering</Link>
               </div>
             </div>
           </div>
@@ -60,7 +66,7 @@ function Nav() {
           <Link href="/blog" className="text-[11px] font-bold uppercase tracking-widest text-slate-500 hover:text-black transition-colors">
             Blog
           </Link>
-          <Link className="rounded-full bg-black px-6 py-2.5 text-[11px] font-bold uppercase tracking-widest text-white transition-all hover:bg-[#FF4D94] active:scale-95 shadow-lg shadow-black/5" href="/get-started">
+          <Link className="rounded-full bg-black px-6 py-2.5 text-[11px] font-bold uppercase tracking-widest text-white transition-all hover:bg-[var(--wanky-pink)] active:scale-95 shadow-lg shadow-black/5" href="/get-started">
             Get Started
           </Link>
         </nav>
@@ -142,7 +148,7 @@ function Footer() {
                   href={social.href} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="hover:text-[#FF4D94] transition-colors duration-300"
+                  className="hover:text-[var(--wanky-pink)] transition-colors duration-300"
                 >
                   {social.icon}
                 </a>
@@ -192,7 +198,7 @@ function Footer() {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.className} antialiased selection:bg-[#FF4D94] selection:text-white`}>
+      <body className={`${inter.className} antialiased selection:bg-[var(--wanky-pink)] selection:text-white`}>
         <Nav />
         <main>{children}</main>
         <Footer />
