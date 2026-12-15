@@ -126,7 +126,7 @@ export default function Home() {
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-[var(--wanky-mint)]/70 bg-white/70 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-600">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--wanky-coral)]" />
-              Wanky Technologies · Lagos, Nigeria
+              Wanky Technologies
             </p>
             <h1 className="mt-8 max-w-3xl text-[clamp(3.25rem,6.8vw,6.35rem)] font-semibold leading-[0.95] tracking-[-0.06em]">
               Building the technology
@@ -135,7 +135,8 @@ export default function Home() {
             <p className="mt-7 max-w-xl text-base leading-7 text-zinc-600 sm:text-lg sm:leading-8">
               We build software products, digital platforms and technology
               infrastructure to help businesses and people move forward.
-              Practical work, built with care, from an African starting point.
+              Practical work, built with care for problems that matter and
+              platforms that can scale.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
@@ -364,9 +365,9 @@ export default function Home() {
           <div className="max-w-2xl lg:justify-self-end">
             <p className="text-base leading-7 text-zinc-300 sm:text-lg sm:leading-8">
               Our ambition is to create dependable products and systems that
-              respond to real needs and can grow with them. We are building
-              from Lagos, learning through the work, and keeping our focus on
-              technology that makes a difference beyond the demo.
+              respond to real needs and can grow with them.               We are building with intention, learning through the work, and
+              keeping our focus on technology that can create value across
+              markets.
             </p>
             <Link
               href="/contact"

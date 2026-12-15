@@ -18,7 +18,7 @@ const stories = [
     problem:
       "Getting an errand done can involve a requester, a runner, communication and a clear handoff—all working together.",
     direction:
-      "ERS is being developed as a Lagos-focused logistics marketplace. Its product design brings the errand lifecycle into one place, while release validation continues.",
+      "ERS is being developed as a logistics marketplace for coordinating errands between requesters and runners. Its product design brings the errand lifecycle into one place, while release validation continues.",
     href: "/platform",
     icon: Package,
     accent: "bg-[var(--wanky-pink)]",

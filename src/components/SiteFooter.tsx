@@ -89,7 +89,7 @@ export default function SiteFooter() {
             </span>
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-6 text-zinc-600">
-            Building technology with intention, from Lagos, Nigeria.
+            Building technology with intention, for a more connected future.
           </p>
           <div className="mt-6 flex items-center gap-4">
             {socials.map(({ label, href, icon: Icon }) => (
