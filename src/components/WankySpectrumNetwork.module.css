@@ -1,0 +1,337 @@
+.figure {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  margin: 0;
+}
+
+.figure::before {
+  position: absolute;
+  z-index: -1;
+  inset: 9% 3% 12%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 42% 52%, rgb(145 227 192 / 30%), transparent 58%),
+    radial-gradient(ellipse at 75% 34%, rgb(197 169 245 / 22%), transparent 48%);
+  content: "";
+  filter: blur(28px);
+}
+
+.network {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.orbit,
+.orbitInner,
+.backgroundArc {
+  fill: none;
+  stroke: rgb(18 18 18 / 8%);
+  stroke-width: 1;
+}
+
+.orbit {
+  stroke-dasharray: 1 7;
+  opacity: 0.68;
+}
+
+.orbitInner {
+  stroke: rgb(18 18 18 / 5%);
+  stroke-dasharray: 2 9;
+}
+
+.backgroundArc {
+  stroke: rgb(18 18 18 / 7%);
+  stroke-dasharray: 1 6;
+}
+
+.continentDots {
+  opacity: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: continent-cycle 18s ease-in-out infinite;
+}
+
+.route {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  opacity: 0.58;
+  animation: route-cycle 18s ease-in-out infinite both;
+}
+
+.routeNorth {
+  animation-delay: 0.3s;
+}
+
+.routeWest {
+  animation-delay: 0.9s;
+}
+
+.routeEast {
+  animation-delay: 1.4s;
+}
+
+.routeSouth {
+  animation-delay: 2s;
+}
+
+.node {
+  opacity: 1;
+  animation: node-cycle 18s ease-in-out infinite both;
+}
+
+.nodeHalo {
+  fill: var(--wanky-pink);
+  opacity: 0.2;
+  filter: drop-shadow(0 0 5px rgb(245 166 200 / 62%));
+  animation: halo-cycle 18s ease-in-out infinite both;
+}
+
+.nodeCore {
+  fill: var(--wanky-near-black);
+  stroke: white;
+  stroke-width: 1.5;
+}
+
+.nodeOne {
+  animation-delay: 2.9s;
+}
+
+.nodeTwo {
+  animation-delay: 3.2s;
+}
+
+.nodeThree {
+  animation-delay: 3.5s;
+}
+
+.nodeFour {
+  animation-delay: 3.8s;
+}
+
+.nodeFive {
+  animation-delay: 4.1s;
+}
+
+.nodeSix {
+  animation-delay: 4.8s;
+}
+
+.nodeSeven {
+  animation-delay: 5.1s;
+}
+
+.nodeEight {
+  animation-delay: 5.4s;
+}
+
+.nodeNine {
+  animation-delay: 5.7s;
+}
+
+.particle {
+  fill: white;
+  filter: drop-shadow(0 0 3px var(--wanky-purple))
+    drop-shadow(0 0 7px var(--wanky-pink));
+}
+
+.symbolOne,
+.symbolTwo,
+.symbolThree {
+  fill: none;
+  stroke: var(--wanky-purple);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+  opacity: 0.72;
+}
+
+.symbolOne {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: float-one 6s ease-in-out infinite;
+}
+
+.symbolTwo {
+  stroke: var(--wanky-coral);
+  opacity: 0.62;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: float-two 7s ease-in-out infinite;
+}
+
+.symbolThree {
+  stroke: var(--wanky-sky-blue);
+  opacity: 0.62;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: float-one 8s ease-in-out infinite reverse;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0.25rem;
+  color: #71717a;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.caption span:first-child {
+  color: #3f3f46;
+  font-weight: 600;
+}
+
+@keyframes continent-cycle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.94);
+    filter: blur(3px);
+  }
+
+  7% {
+    opacity: 0.14;
+    transform: scale(0.96);
+    filter: blur(2px);
+  }
+
+  23%,
+  76% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+
+  88% {
+    opacity: 0.55;
+    transform: scale(1.005);
+    filter: blur(1px);
+  }
+}
+
+@keyframes route-cycle {
+  0%,
+  20%,
+  100% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+
+  29% {
+    opacity: 0.3;
+  }
+
+  49%,
+  73% {
+    stroke-dashoffset: 0;
+    opacity: 0.7;
+  }
+
+  84% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+
+@keyframes node-cycle {
+  0%,
+  13%,
+  100% {
+    opacity: 0;
+  }
+
+  22%,
+  70% {
+    opacity: 1;
+  }
+
+  83% {
+    opacity: 0;
+  }
+}
+
+@keyframes halo-cycle {
+  0%,
+  13%,
+  100% {
+    opacity: 0.08;
+    filter: none;
+  }
+
+  22%,
+  70% {
+    opacity: 0.72;
+    filter: drop-shadow(0 0 8px rgb(245 166 200 / 78%));
+  }
+
+  83% {
+    opacity: 0.08;
+    filter: none;
+  }
+}
+
+@keyframes float-one {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes float-two {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .continentDots,
+  .route,
+  .node,
+  .nodeHalo,
+  .symbolOne,
+  .symbolTwo,
+  .symbolThree {
+    animation: none;
+    filter: none;
+  }
+
+  .continentDots {
+    opacity: 1;
+    transform: none;
+  }
+
+  .route {
+    stroke-dashoffset: 0;
+    opacity: 0.58;
+  }
+
+  .node {
+    opacity: 1;
+  }
+
+  .nodeHalo {
+    opacity: 0.42;
+    filter: none;
+  }
+
+  .particle {
+    display: none;
+  }
+}

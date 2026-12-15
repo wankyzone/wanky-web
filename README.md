@@ -62,7 +62,7 @@ Important root configuration includes `package.json` and `package-lock.json` for
 
 | Route | Purpose and status |
 | --- | --- |
-| `/` | Company overview, product direction, and an illustrative dashboard preview. |
+| `/` | Corporate overview, product ecosystem and development stories, solutions, and company vision. |
 | `/platform` | ERS product overview and conceptual workflow; availability and capabilities remain subject to release validation. |
 | `/classroom` | Wanky Classroom product concept, identified as upcoming and early-stage. |
 | `/pricing` | Project engagement options; pricing is project-specific, not a published rate card. |

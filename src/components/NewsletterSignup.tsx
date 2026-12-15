@@ -78,12 +78,12 @@ export default function NewsletterSignup() {
               onChange={(event) => setEmail(event.target.value)}
               placeholder="Enter your email address"
               disabled={state === "submitting"}
-              className="min-w-0 flex-1 rounded-md border border-white/20 bg-white/[0.05] px-4 py-3 text-sm text-white outline-none placeholder:text-zinc-500 focus:border-[#FF4D94] disabled:opacity-60"
+              className="min-w-0 flex-1 rounded-md border border-white/20 bg-white/[0.05] px-4 py-3 text-sm text-white outline-none placeholder:text-zinc-500 focus:border-[var(--wanky-pink)] disabled:opacity-60"
             />
             <button
               type="submit"
               disabled={state === "submitting" || !consent}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#FF4D94] px-6 py-3 text-sm font-bold text-black transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-[var(--wanky-pink)] px-6 py-3 text-sm font-bold text-black transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
             >
               {state === "submitting" ? "Submitting" : "Subscribe"}
               {state !== "submitting" && <ArrowRight size={16} />}
@@ -97,7 +97,7 @@ export default function NewsletterSignup() {
               required
               checked={consent}
               onChange={(event) => setConsent(event.target.checked)}
-              className="mt-1 h-4 w-4 accent-[#FF4D94]"
+              className="mt-1 h-4 w-4 accent-[var(--wanky-pink)]"
             />
             <label
               htmlFor="wanky-newsletter-consent"

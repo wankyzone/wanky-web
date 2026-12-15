@@ -1,35 +1,31 @@
 @import "tailwindcss";
+@import "../../public/brand/wanky/brand/colors.css";
 
 :root {
-  --wanky-pink: #F5A6C8;
-  --wanky-coral: #F5B8AE;
-  --wanky-purple: #C5A9F5;
-  --wanky-sky-blue: #A8BFFF;
-  --wanky-mint: #91E3C0;
-  --wanky-white: #FFFFFF;
-  --wanky-near-black: #121212;
-  --wanky-charcoal: #1F1F23;
-  --wanky-slate: #A1A1AA;
-  --wanky-spectrum: linear-gradient(105deg, var(--wanky-mint) 0%, var(--wanky-sky-blue) 25%, var(--wanky-purple) 50%, var(--wanky-pink) 75%, var(--wanky-coral) 100%);
-  --wanky-bg: #fff5fb;
-  --wanky-text: #3a3a3a;
+  color-scheme: light;
 }
 
-html, body {
-  height: 100%;
+html,
+body {
+  min-height: 100%;
 }
 
 body {
-  color: var(--wanky-text);
-  background: var(--wanky-bg);
+  color: var(--wanky-near-black);
+  background: var(--wanky-white);
 }
 
-body {
-  background: radial-gradient(circle at top, #fce7f3, #ffffff 40%);
+::selection {
+  color: var(--wanky-near-black);
+  background: var(--wanky-pink);
 }
 
-/* Subtle grid background */
-body {
-  background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.03) 1px, transparent 0);
-  background-size: 40px 40px;
+:focus-visible {
+  outline-color: var(--wanky-near-black);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
