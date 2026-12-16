@@ -1,342 +1,411 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import DemoPanel from "@/components/DemoPanel";
-import { 
-  Terminal, 
-  MapPin, 
-  CreditCard, 
-  LayoutDashboard, 
-  Package, 
+import {
+  ArrowDownRight,
+  ArrowRight,
+  ArrowUpRight,
+  Blocks,
   Cloud,
+  Code2,
+  GraduationCap,
+  type LucideIcon,
   ShieldCheck,
-  X
+  Sparkles,
 } from "lucide-react";
+import StartupStoriesCarousel from "@/components/StartupStoriesCarousel";
+import WankySpectrumNetwork from "@/components/WankySpectrumNetwork";
 
-/* ================= FEATURES ================= */
-const FEATURES = [
+type Product = {
+  name: string;
+  category: string;
+  description: string;
+  status: string;
+  href: string;
+  icon: LucideIcon;
+  accent: string;
+  applicationHref?: string;
+  applicationLabel?: string;
+};
+
+const products: Product[] = [
   {
-    title: "Dispatch Engine",
-    desc: "Automate assignment, routing, and execution of errands in real time.",
-    icon: <MapPin className="w-6 h-6 text-pink-500" />
+    name: "ERS",
+    category: "Logistics marketplace",
+    description:
+      "An evolving errand marketplace connecting people who need tasks completed with runners who can carry them out.",
+    status: "In development",
+    href: "/platform",
+    icon: ArrowDownRight,
+    accent: "bg-[var(--wanky-pink)]",
+    applicationHref: "https://ers.wankysoftware.com",
+    applicationLabel: "Open ERS",
   },
   {
-    title: "Telemetry Layer",
-    desc: "Track runners, jobs, and movement with live system visibility.",
-    icon: <Terminal className="w-6 h-6 text-indigo-500" />
+    name: "Wanky Classroom",
+    category: "Digital learning",
+    description:
+      "An early-stage concept for bringing subjects, lessons, assignments and assessments into one organized environment.",
+    status: "Early-stage concept",
+    href: "/classroom",
+    icon: GraduationCap,
+    accent: "bg-[var(--wanky-sky-blue)]",
   },
   {
-    title: "Financial Core",
-    desc: "Control payouts, escrow, and transaction flow with precision.",
-    icon: <CreditCard className="w-6 h-6 text-emerald-500" />
+    name: "Wanky Cloud",
+    category: "Managed infrastructure",
+    description:
+      "A developing direction for practical application infrastructure, shaped by the needs of Wanky products.",
+    status: "Under development",
+    href: "/systems",
+    icon: Cloud,
+    accent: "bg-[var(--wanky-mint)]",
+    applicationHref: "https://wankycloud.wankysoftware.com",
+    applicationLabel: "View Wanky Cloud",
   },
   {
-    title: "Admin Control",
-    desc: "Operate your entire logistics network from a single dashboard.",
-    icon: <LayoutDashboard className="w-6 h-6 text-amber-500" />
+    name: "Wanky AI",
+    category: "AI engineering",
+    description:
+      "A developing division exploring intelligent software, automation and a longer-term direction in physical AI.",
+    status: "Developing direction",
+    href: "/ai",
+    icon: Sparkles,
+    accent: "bg-[var(--wanky-purple)]",
+  },
+  {
+    name: "Wanky Protect",
+    category: "Security and protection",
+    description:
+      "A planned shared protection layer for identity, access control and the wider Wanky ecosystem.",
+    status: "Planned",
+    href: "/contact",
+    icon: ShieldCheck,
+    accent: "bg-[var(--wanky-coral)]",
+  },
+];
+
+const solutions = [
+  {
+    number: "01",
+    title: "Software engineering",
+    description:
+      "Thoughtful engineering for defined problems—from early product decisions through implementation and validation.",
+    icon: Code2,
+  },
+  {
+    number: "02",
+    title: "Digital products",
+    description:
+      "Connected platforms shaped around real people, clear workflows and the needs of the teams using them.",
+    icon: Blocks,
+  },
+  {
+    number: "03",
+    title: "Infrastructure",
+    description:
+      "Practical foundations for deploying and operating software, with Wanky Cloud still under development.",
+    icon: Cloud,
+  },
+  {
+    number: "04",
+    title: "Emerging technology",
+    description:
+      "Measured exploration of AI and automation, grounded in useful applications rather than untested promises.",
+    icon: Sparkles,
   },
 ];
 
 export default function Home() {
-  const [isDemoOpen, setIsDemoOpen] = useState(false);
-
   return (
-    <div className="min-h-screen bg-white text-black font-sans selection:bg-pink-100">
-      
-      {/* ================= PREVIEW MODAL ================= */}
-      <AnimatePresence>
-        {isDemoOpen && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10">
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsDemoOpen(false)}
-              className="absolute inset-0 bg-black/80 backdrop-blur-sm"
-            />
-            <motion.div 
-              initial={{ scale: 0.9, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              className="relative w-full max-w-5xl h-[80vh] bg-zinc-900 rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl"
-            >
-              <button 
-                onClick={() => setIsDemoOpen(false)}
-                className="absolute top-6 right-6 z-50 p-2 bg-white/10 hover:bg-white/20 rounded-full text-white transition"
-              >
-                <X size={20} />
-              </button>
-              <DemoPanel />
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
-      {/* ================= CINEMATIC WANKY HERO ================= */}
-      <section className="relative isolate min-h-[680px] overflow-hidden bg-[#08080A] text-white sm:min-h-[740px]">
+    <div className="bg-white text-[var(--wanky-near-black)]">
+      <section className="relative isolate overflow-hidden bg-gradient-to-br from-white via-[#fbfffd] to-[#f2fbf6] text-[var(--wanky-near-black)]">
         <div
           aria-hidden="true"
-          className="absolute inset-0 lg:left-[38%]"
-        >
-          <Image
-            src="/images/1122803750864040291.jpg"
-            alt=""
-            fill
-            preload
-            sizes="(min-width: 1024px) 62vw, 100vw"
-            className="object-cover object-[50%_60%]"
-          />
-        </div>
-
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_54%,rgba(34,211,238,0.16),transparent_52%)]"
+          className="pointer-events-none absolute -right-36 -top-48 h-[38rem] w-[38rem] rounded-full bg-[var(--wanky-mint)]/20 blur-3xl"
         />
-
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#08080A] via-[#08080A]/85 to-[#08080A]/25"
-        />
-
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#08080A]/75 via-transparent to-[#08080A]/20"
-        />
-
-        <div className="relative mx-auto flex min-h-[680px] max-w-7xl items-center px-6 py-20 sm:min-h-[740px] lg:py-28">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="max-w-2xl"
-          >
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/30 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-300 backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FF4D94]" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 py-14 sm:gap-12 sm:py-20 lg:min-h-[680px] lg:grid-cols-[0.92fr_1.08fr] lg:gap-10 lg:py-20 xl:gap-14">
+          <div className="max-w-2xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-[var(--wanky-mint)]/70 bg-white/70 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-600">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--wanky-coral)]" />
               Wanky Technologies
-            </span>
-
-            <h1 className="mt-8 text-5xl font-bold leading-[0.98] tracking-tight sm:text-6xl lg:text-7xl">
-              We build the systems
-              <span className="mt-3 block text-zinc-400">
-                behind what&apos;s next.
-              </span>
-            </h1>
-
-            <p className="mt-7 max-w-xl text-base leading-8 text-zinc-300 sm:text-lg">
-              Software products, operational systems, and infrastructure
-              designed to solve real problems and support what comes next.
             </p>
-
+            <h1 className="mt-8 max-w-3xl text-[clamp(3.25rem,6.8vw,6.35rem)] font-semibold leading-[0.95] tracking-[-0.06em]">
+              Building the technology
+              <span className="mt-2 block text-zinc-500">behind tomorrow.</span>
+            </h1>
+            <p className="mt-7 max-w-xl text-base leading-7 text-zinc-600 sm:text-lg sm:leading-8">
+              We build software products, digital platforms and technology
+              infrastructure to help businesses and people move forward.
+              Practical work, built with care for problems that matter and
+              platforms that can scale.
+            </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
-                href="/platform"
-                className="inline-flex items-center gap-3 rounded-full bg-[#FF4D94] px-7 py-4 text-sm font-semibold text-black transition hover:bg-white"
-              >
-                Explore our products <span aria-hidden="true">→</span>
-              </Link>
-
-              <Link
                 href="/get-started"
-                className="inline-flex items-center rounded-full border border-white/25 bg-white/[0.04] px-7 py-4 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-white hover:bg-white/10"
+                className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-[var(--wanky-near-black)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-zinc-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-800"
               >
-                Get Started
+                Start a conversation
+                <ArrowRight
+                  aria-hidden="true"
+                  size={16}
+                  className="transition-transform group-hover:translate-x-1"
+                />
+              </Link>
+              <Link
+                href="/platform"
+                className="inline-flex min-h-12 items-center rounded-full border border-zinc-300 bg-white/60 px-6 py-3 text-sm font-semibold text-zinc-800 transition-colors hover:border-zinc-500 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-800"
+              >
+                Explore our products
               </Link>
             </div>
-
-            <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-xs text-zinc-400">
-              <span>Product engineering</span>
-              <span className="text-[#FF4D94]">/</span>
-              <span>Connected systems</span>
-              <span className="text-[#FF4D94]">/</span>
+            <div className="mt-10 flex flex-wrap gap-x-5 gap-y-2 border-t border-zinc-200 pt-5 text-xs text-zinc-500 sm:gap-x-7">
+              <span>Software products</span>
+              <span aria-hidden="true" className="text-[var(--wanky-purple)]">/</span>
+              <span>Digital platforms</span>
+              <span aria-hidden="true" className="text-[var(--wanky-coral)]">/</span>
               <span>Infrastructure</span>
             </div>
-          </motion.div>
-        </div>
+          </div>
 
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#FF4D94]/50 to-transparent" />
+          <div className="mx-auto w-full max-w-[600px] lg:max-w-none">
+            <WankySpectrumNetwork />
+          </div>
+        </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-6 pt-16">
-        {/* ================= FEATURES WITH ANIMATION ================= */}
-        <section className="py-32">
-          <div className="max-w-2xl mb-16">
-            <h2 className="text-4xl font-bold">Engineering for real-world problems.</h2>
-            <p className="mt-6 text-slate-500">Purpose-built products and connected software systems, developed around specific needs.</p>
+      <section
+        id="company"
+        className="scroll-mt-24 border-b border-zinc-100"
+      >
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 sm:py-28 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
+              A technology company
+            </p>
+            <h2 className="mt-5 max-w-md text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Start with the problem. Build for what comes next.
+            </h2>
           </div>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {FEATURES.map((f, i) => (
-              <motion.div
-                key={i}
-                whileHover={{ y: -8 }}
-                className="group relative p-8 rounded-2xl border border-slate-100 bg-white overflow-hidden"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-slate-50 to-white opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="relative z-10">
-                  <div className="mb-4 p-3 rounded-xl bg-slate-50 w-fit group-hover:scale-110 transition-transform">
-                    {f.icon}
-                  </div>
-                  <h3 className="font-bold text-lg mb-2">{f.title}</h3>
-                  <p className="text-sm text-slate-500 leading-relaxed">{f.desc}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </section>
-
-        {/* ================= PRODUCTS WITH GLOW ================= */}
-        <section className="py-32">
-          <div className="max-w-2xl mb-16">
-            <h2 className="text-4xl font-bold">Different products. One engineering mindset.</h2>
-            <p className="mt-6 text-slate-500">Each product has its own purpose, roadmap, and level of readiness.</p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* ERS */}
-            <motion.a
-              href="https://ers.wankysoftware.com"
-              target="_blank"
-              whileHover={{ y: -10 }}
-              className="group relative p-10 rounded-[2.5rem] border border-slate-100 bg-white overflow-hidden shadow-sm hover:shadow-xl hover:shadow-pink-500/5 transition-all"
-            >
-              <div className="absolute -right-20 -top-20 w-64 h-64 bg-pink-500/5 rounded-full blur-3xl group-hover:bg-pink-500/10 transition-colors" />
-              <div className="relative z-10">
-                <div className="mb-6 flex items-center justify-between">
-                  <div className="text-xs font-bold uppercase tracking-widest text-pink-500">Core System</div>
-                  <Package className="w-6 h-6 text-pink-500" />
-                </div>
-                <h3 className="text-3xl font-bold mb-4">ERS (Errand Runner System)</h3>
-                <p className="text-slate-500 mb-8 text-lg">Manage logistics, assign errands, and track operations in real time.</p>
-                <span className="inline-flex items-center gap-2 font-bold group-hover:gap-4 transition-all">
-                  Visit ERS <span className="text-pink-500">→</span>
-                </span>
-              </div>
-            </motion.a>
-
-            {/* WANKY CLOUD */}
-            <motion.a
-              href="https://wankycloud.wankysoftware.com"
-              target="_blank"
-              whileHover={{ y: -10 }}
-              className="group relative p-10 rounded-[2.5rem] border border-slate-100 bg-white overflow-hidden shadow-sm hover:shadow-xl hover:shadow-indigo-500/5 transition-all"
-            >
-              <div className="absolute -right-20 -top-20 w-64 h-64 bg-indigo-500/5 rounded-full blur-3xl group-hover:bg-indigo-500/10 transition-colors" />
-              <div className="relative z-10">
-                <div className="mb-6 flex items-center justify-between">
-                  <div className="text-xs font-bold uppercase tracking-widest text-indigo-500">Infrastructure</div>
-                  <Cloud className="w-6 h-6 text-indigo-500" />
-                </div>
-                <h3 className="text-3xl font-bold mb-4">Wanky Cloud</h3>
-                <p className="text-slate-500 mb-8 text-lg">A planned managed-infrastructure offering, beginning with practical application workloads.</p>
-                <span className="inline-flex items-center gap-2 font-bold group-hover:gap-4 transition-all">
-                  Explore the direction <span className="text-indigo-500">→</span>
-                </span>
-              </div>
-            </motion.a>
-            <Link
-              href="/ai"
-              className="group relative overflow-hidden rounded-[2.5rem] border border-slate-100 bg-white p-10 shadow-sm transition-all hover:-translate-y-1 hover:border-[#FF4D94]/40 hover:shadow-xl hover:shadow-pink-500/5"
-            >
-              <div className="mb-6 flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#D92D78]">
-                  AI engineering · Planned division
-                </span>
-                <Terminal className="h-6 w-6 text-[#D92D78]" />
-              </div>
-              <h3 className="mb-4 text-3xl font-bold">Wanky AI</h3>
-              <p className="mb-8 text-lg text-slate-500">
-                A developing focus on intelligent software, AI engineering,
-                automation, and a long-term direction in physical AI.
-              </p>
-              <span className="inline-flex items-center gap-2 font-bold transition-all group-hover:gap-4">
-                Explore Wanky AI <span className="text-[#D92D78]">→</span>
-              </span>
-            </Link>
-            {/* WANKY PROTECT */}
-            <motion.div
-              whileHover={{ y: -6 }}
-              className="group relative overflow-hidden rounded-[2.5rem] border border-slate-100 bg-white p-10 shadow-sm transition-all hover:border-[#FF4D94]/30 hover:shadow-xl hover:shadow-pink-500/5"
-            >
-              <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-pink-500/5 blur-3xl transition-colors group-hover:bg-pink-500/10" />
-              <div className="relative z-10">
-                <div className="mb-6 flex items-center justify-between">
-                  <div className="text-xs font-bold uppercase tracking-widest text-[#D92D78]">
-                    Security layer · Planned
-                  </div>
-                  <ShieldCheck className="h-6 w-6 text-[#D92D78]" />
-                </div>
-                <h3 className="mb-4 text-3xl font-bold">Wanky Protect</h3>
-                <p className="mb-8 text-lg text-slate-500">
-                  Our planned security and protection layer for identity,
-                  access control, threat detection, and the wider Wanky ecosystem.
+          <div className="max-w-3xl">
+            <p className="text-lg leading-8 text-zinc-700">
+              Wanky Technologies is building a portfolio of software products,
+              operational systems and infrastructure. We start by understanding
+              the people, workflows and constraints behind a problem, then shape
+              technology around what will make a practical difference.
+            </p>
+            <div className="mt-8 grid gap-6 border-t border-zinc-200 pt-6 sm:grid-cols-2">
+              <div>
+                <p className="text-sm font-semibold">Build with intention</p>
+                <p className="mt-2 text-sm leading-6 text-zinc-600">
+                  Keep the scope clear, use sound foundations and make quality
+                  visible in the experience.
                 </p>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 font-bold transition-all group-hover:gap-4"
-                >
-                  Discuss security <span className="text-[#D92D78]">→</span>
-                </Link>
               </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* ================= DASHBOARD PREVIEW SECTION ================= */}
-        <section className="rounded-[3rem] bg-zinc-900 p-8 md:p-16 text-white overflow-hidden relative">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-4xl font-bold">See how a system fits together.</h2>
-            <p className="mt-6 text-zinc-400">A product interface concept for exploring operational workflows—not a live production monitor.</p>
-          </div>
-
-          <motion.div 
-            initial={{ y: 40, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true }}
-            className="h-[500px] rounded-2xl bg-black/50 border border-white/10 overflow-hidden shadow-2xl"
-          >
-            <DemoPanel />
-          </motion.div>
-        </section>
-
-        {/* ================= CTA ================= */}
-        <section className="py-32 text-center">
-          <motion.div
-             whileInView={{ scale: [0.95, 1], opacity: [0, 1] }}
-             viewport={{ once: true }}
-          >
-            <h2 className="text-5xl font-bold tracking-tight">Have a problem worth solving?</h2>
-            <p className="mt-6 text-slate-500 text-lg">Tell us what you want to build, improve, or understand.</p>
-
-            <div className="mt-12">
-              <Link
-                href="/get-started"
-                className="group relative inline-flex items-center gap-3 rounded-full bg-black px-12 py-6 text-white font-bold hover:bg-zinc-800 transition"
-              >
-                Get Started
-                <span className="group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
+              <div>
+                <p className="text-sm font-semibold">Be honest about readiness</p>
+                <p className="mt-2 text-sm leading-6 text-zinc-600">
+                  Distinguish working capabilities from concepts and work still
+                  in progress.
+                </p>
+              </div>
             </div>
-          </motion.div>
-        </section>
-      </div>
-
-      {/* ================= FOOTER ================= */}
-      <footer className="border-t border-slate-100 py-12 bg-slate-50/30">
-        <div className="mx-auto max-w-6xl px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-slate-400">
-          <div className="flex items-center gap-6">
-            <span className="font-bold text-black">Wanky.</span>
-            <span>Software, products &amp; infrastructure</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="h-1.5 w-1.5 rounded-full bg-green-500" />
-            <span>Building with intention</span>
+            <Link
+              href="/principles"
+              className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 transition-colors hover:text-zinc-500"
+            >
+              Read our engineering principles
+              <ArrowRight aria-hidden="true" size={15} />
+            </Link>
           </div>
         </div>
-      </footer>
+      </section>
+
+      <section
+        id="products"
+        className="scroll-mt-24 bg-[#f7f7f6] py-20 sm:py-28"
+      >
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
+                Products &amp; ecosystem
+              </p>
+              <h2 className="mt-5 text-3xl font-semibold tracking-tight sm:text-5xl">
+                Different challenges. A shared commitment to useful technology.
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-6 text-zinc-600">
+              Our products are at different stages. We describe each one as it
+              is today—not as a promise of availability.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {products.map((product) => {
+              const Icon = product.icon;
+
+              return (
+                <article
+                  key={product.name}
+                  className="group flex min-h-[285px] flex-col rounded-2xl border border-zinc-200 bg-white p-6 transition-colors hover:border-zinc-400 sm:p-7"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className={`rounded-xl p-3 ${product.accent}`}>
+                      <Icon aria-hidden="true" size={20} strokeWidth={1.8} />
+                    </div>
+                    <span className="rounded-full bg-zinc-100 px-3 py-1.5 text-[10px] font-medium text-zinc-600">
+                      {product.status}
+                    </span>
+                  </div>
+                  <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-500">
+                    {product.category}
+                  </p>
+                  <h3 className="mt-2 text-xl font-semibold tracking-tight">
+                    {product.name}
+                  </h3>
+                  <p className="mt-3 flex-1 text-sm leading-6 text-zinc-600">
+                    {product.description}
+                  </p>
+                  <Link
+                    href={product.href}
+                    className="mt-6 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-800"
+                  >
+                    {product.name === "Wanky Protect" ? "Discuss the direction" : "Explore the direction"}
+                    <ArrowRight
+                      aria-hidden="true"
+                      size={15}
+                      className="transition-transform group-hover:translate-x-1"
+                    />
+                  </Link>
+                  {product.applicationHref && product.applicationLabel && (
+                    <a
+                      href={product.applicationHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${product.applicationLabel} (opens in a new tab)`}
+                      className="mt-2 inline-flex min-h-9 w-fit items-center gap-2 text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-800"
+                    >
+                      {product.applicationLabel}
+                      <ArrowUpRight aria-hidden="true" size={14} />
+                    </a>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="solutions"
+        className="scroll-mt-24 mx-auto max-w-7xl px-6 py-20 sm:py-28"
+      >
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
+            How we build
+          </p>
+          <h2 className="mt-5 text-3xl font-semibold tracking-tight sm:text-5xl">
+            Technology shaped around the work it needs to do.
+          </h2>
+          <p className="mt-5 max-w-xl text-base leading-7 text-zinc-600">
+            We bring together engineering, product thinking and operational
+            context. The right solution depends on the problem—not a preset
+            stack or a claim that one approach fits everything.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+          {solutions.map((solution) => {
+            const Icon = solution.icon;
+
+            return (
+              <article
+                key={solution.number}
+                className="border-t border-zinc-200 py-6 sm:py-7"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs text-zinc-400">
+                    {solution.number}
+                  </span>
+                  <Icon
+                    aria-hidden="true"
+                    className="text-zinc-700"
+                    size={20}
+                    strokeWidth={1.6}
+                  />
+                </div>
+                <h3 className="mt-7 text-lg font-semibold">{solution.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-zinc-600">
+                  {solution.description}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+        <Link
+          href="/get-started"
+          className="mt-8 inline-flex items-center gap-2 rounded-full bg-[var(--wanky-near-black)] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-800"
+        >
+          Explore a project with us
+          <ArrowRight aria-hidden="true" size={15} />
+        </Link>
+      </section>
+
+      <StartupStoriesCarousel />
+
+      <section className="bg-[var(--wanky-near-black)] text-white">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-20 sm:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--wanky-mint)]">
+              The long view
+            </p>
+            <h2 className="mt-5 max-w-2xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
+              Meaningful technology, built to earn its place.
+            </h2>
+          </div>
+          <div className="max-w-2xl lg:justify-self-end">
+            <p className="text-base leading-7 text-zinc-300 sm:text-lg sm:leading-8">
+              Our ambition is to create dependable products and systems that
+              respond to real needs and can grow with them.               We are building with intention, learning through the work, and
+              keeping our focus on technology that can create value across
+              markets.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[var(--wanky-pink)]"
+            >
+              Get to know Wanky
+              <ArrowRight aria-hidden="true" size={15} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-20 sm:py-28">
+        <div className="relative overflow-hidden rounded-[1.75rem] border border-zinc-200 bg-[#f7f7f6] px-7 py-10 sm:px-12 sm:py-14 lg:flex lg:items-center lg:justify-between lg:gap-10">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -top-32 h-72 w-72 rounded-full bg-[var(--wanky-purple)]/25 blur-3xl"
+          />
+          <div className="relative max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
+              Start with a conversation
+            </p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+              Have a problem worth solving?
+            </h2>
+            <p className="mt-4 text-sm leading-6 text-zinc-600 sm:text-base">
+              Tell us what you are building, improving or trying to understand.
+            </p>
+          </div>
+          <Link
+            href="/get-started"
+            className="relative mt-8 inline-flex min-h-12 shrink-0 items-center gap-3 rounded-full bg-[var(--wanky-near-black)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-zinc-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-800 lg:mt-0"
+          >
+            Get started
+            <ArrowRight aria-hidden="true" size={16} />
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }
