@@ -10,7 +10,6 @@ const navigation = [
   { label: "Solutions", href: "/#solutions" },
   { label: "Company", href: "/#company" },
   { label: "Resources", href: "/blog" },
-  { label: "Contact", href: "/contact" },
 ];
 
 export default function SiteHeader() {

@@ -1,16 +1,12 @@
 import { useId } from "react";
+import { AFRICA_COUNTRIES } from "./africa-geography";
 import styles from "./WankySpectrumNetwork.module.css";
-
-const africaOutline =
-  "M310 65 C286 63 266 71 249 80 C231 88 218 101 209 117 C197 131 192 147 198 160 C203 174 214 178 224 181 C219 192 222 203 233 209 C241 214 249 214 256 216 C256 229 263 237 270 247 C268 266 274 284 281 301 C287 319 297 337 307 353 C317 371 325 388 338 399 C346 388 349 374 352 359 C357 343 368 332 368 316 C367 299 360 288 366 272 C376 257 382 243 386 227 C400 220 411 211 422 201 C434 192 442 180 437 170 C428 161 416 163 407 155 C401 144 392 140 383 136 C378 124 370 115 360 108 C359 95 353 84 343 75 C333 68 323 64 310 65 Z";
-const madagascarOutline =
-  "M483 329 C490 339 494 350 492 363 C489 378 484 390 480 398 C476 388 476 377 478 364 C478 350 478 338 483 329 Z";
 
 const ANIMATION_DURATION = "24s";
 const routeDefinitions = [
   {
     name: "north",
-    path: "M309 50 C359 53 398 42 438 52 C477 62 498 47 535 35 C570 24 604 40 643 24",
+    path: "M408 79 C420 60 428 47 448 43 C483 35 508 48 540 36 C573 24 607 31 643 24",
     drawStart: 0.42,
     drawEnd: 0.55,
     travelStart: 0.57,
@@ -18,7 +14,7 @@ const routeDefinitions = [
   },
   {
     name: "west",
-    path: "M213 175 C173 178 147 149 108 157 C76 164 57 149 29 128",
+    path: "M171 156 C149 151 130 153 108 157 C76 164 57 149 29 128",
     drawStart: 0.45,
     drawEnd: 0.58,
     travelStart: 0.6,
@@ -26,7 +22,7 @@ const routeDefinitions = [
   },
   {
     name: "east",
-    path: "M394 226 C432 193 462 207 494 217 C537 231 577 226 631 199",
+    path: "M436 244 C454 226 470 213 494 217 C537 231 577 226 631 199",
     drawStart: 0.48,
     drawEnd: 0.61,
     travelStart: 0.63,
@@ -34,7 +30,7 @@ const routeDefinitions = [
   },
   {
     name: "south",
-    path: "M341 368 C380 371 417 390 463 381 C513 371 550 344 612 363",
+    path: "M346 411 C367 426 395 432 427 426 C474 417 511 410 550 398 C574 394 593 400 612 403",
     drawStart: 0.51,
     drawEnd: 0.64,
     travelStart: 0.66,
@@ -96,10 +92,10 @@ export default function WankySpectrumNetwork() {
         <defs>
           <linearGradient
             id={spectrumId}
-            x1="185"
-            y1="360"
-            x2="580"
-            y2="80"
+            x1="170"
+            y1="250"
+            x2="510"
+            y2="250"
             gradientUnits="userSpaceOnUse"
           >
             <stop offset="0" stopColor="#91E3C0" />
@@ -124,6 +120,13 @@ export default function WankySpectrumNetwork() {
               strokeWidth="0.45"
             />
           </pattern>
+          {AFRICA_COUNTRIES.map((country, index) => (
+            <path
+              key={country.name}
+              id={`${instanceId}-country-${index}`}
+              d={country.path}
+            />
+          ))}
           <mask
             id={africaMaskId}
             maskUnits="userSpaceOnUse"
@@ -134,16 +137,13 @@ export default function WankySpectrumNetwork() {
             height="460"
           >
             <rect width="680" height="460" fill="black" />
-            <path
-              d={africaOutline}
-              fill="white"
-              transform="translate(-38 -28) scale(1.12)"
-            />
-            <path
-              d={madagascarOutline}
-              fill="white"
-              transform="translate(-38 -28) scale(1.12)"
-            />
+            {AFRICA_COUNTRIES.map((country, index) => (
+              <use
+                key={country.name}
+                href={`#${instanceId}-country-${index}`}
+                fill="white"
+              />
+            ))}
           </mask>
         </defs>
 
@@ -170,30 +170,39 @@ export default function WankySpectrumNetwork() {
             dur={ANIMATION_DURATION}
             repeatCount="indefinite"
           />
+          <g className={styles.countryFill}>
+            {AFRICA_COUNTRIES.map((country, index) => (
+              <use
+                key={country.name}
+                href={`#${instanceId}-country-${index}`}
+                fill={`url(#${spectrumId})`}
+              />
+            ))}
+          </g>
+          <g className={styles.countryBorders}>
+            {AFRICA_COUNTRIES.map((country, index) => (
+              <use
+                key={country.name}
+                href={`#${instanceId}-country-${index}`}
+              />
+            ))}
+          </g>
           <rect
-            x="160"
-            y="25"
-            width="370"
-            height="420"
+            x="150"
+            y="35"
+            width="380"
+            height="390"
             fill={`url(#${dotPatternId})`}
             mask={`url(#${africaMaskId})`}
           />
-          <path
-            d={africaOutline}
-            fill="none"
-            stroke={`url(#${spectrumId})`}
-            strokeWidth="1.25"
-            strokeOpacity="0.48"
-            transform="translate(-38 -28) scale(1.12)"
-          />
-          <path
-            d={madagascarOutline}
-            fill="none"
-            stroke={`url(#${spectrumId})`}
-            strokeWidth="1.1"
-            strokeOpacity="0.4"
-            transform="translate(-38 -28) scale(1.12)"
-          />
+          <g className={styles.coastline}>
+            {AFRICA_COUNTRIES.map((country, index) => (
+              <use
+                key={country.name}
+                href={`#${instanceId}-country-${index}`}
+              />
+            ))}
+          </g>
         </g>
 
         <g className={styles.routes} aria-hidden="true">
@@ -233,15 +242,17 @@ export default function WankySpectrumNetwork() {
         </g>
 
         <g aria-hidden="true">
-          <NetworkNode cx={309} cy={50} revealStart={0.25} />
-          <NetworkNode cx={213} cy={175} revealStart={0.29} />
-          <NetworkNode cx={360} cy={97} revealStart={0.33} />
-          <NetworkNode cx={394} cy={226} revealStart={0.37} />
-          <NetworkNode cx={341} cy={368} revealStart={0.41} />
-          <NetworkNode cx={535} cy={35} revealStart={0.47} />
-          <NetworkNode cx={631} cy={199} revealStart={0.52} />
-          <NetworkNode cx={612} cy={363} revealStart={0.57} />
-          <NetworkNode cx={29} cy={128} revealStart={0.62} />
+          <NetworkNode cx={408} cy={79} revealStart={0.25} />
+          <NetworkNode cx={171} cy={156} revealStart={0.29} />
+          <NetworkNode cx={272} cy={201} revealStart={0.33} />
+          <NetworkNode cx={331} cy={260} revealStart={0.37} />
+          <NetworkNode cx={436} cy={244} revealStart={0.41} />
+          <NetworkNode cx={346} cy={411} revealStart={0.45} />
+          <NetworkNode cx={487} cy={338} revealStart={0.49} />
+          <NetworkNode cx={643} cy={24} revealStart={0.53} />
+          <NetworkNode cx={29} cy={128} revealStart={0.57} />
+          <NetworkNode cx={631} cy={199} revealStart={0.61} />
+          <NetworkNode cx={612} cy={403} revealStart={0.65} />
         </g>
 
         <g className={styles.particles} aria-hidden="true">

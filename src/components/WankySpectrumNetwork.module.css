@@ -55,6 +55,26 @@
   opacity: 1;
 }
 
+.countryFill {
+  opacity: 0.56;
+}
+
+.countryBorders {
+  fill: none;
+  stroke: white;
+  stroke-linejoin: round;
+  stroke-width: 1;
+  opacity: 0.9;
+}
+
+.coastline {
+  fill: none;
+  stroke: var(--wanky-purple);
+  stroke-linejoin: round;
+  stroke-width: 0.8;
+  opacity: 0.52;
+}
+
 .route {
   fill: none;
   stroke-linecap: round;
