@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { AFRICA_COUNTRIES } from "./africa-geography";
-import { WORLD_CONTINENTS } from "./world-geography";
+import { WORLD_COUNTRIES } from "./world-countries";
 import styles from "./WankySpectrumNetwork.module.css";
 
 const ANIMATION_DURATION = "24s";
@@ -40,8 +39,6 @@ export default function WankySpectrumNetwork() {
   const [reduceMotion, setReduceMotion] = useState(false);
   const instanceId = useId().replaceAll(":", "");
   const spectrumId = `${instanceId}-spectrum`;
-  const dotPatternId = `${instanceId}-dots`;
-  const africaMaskId = `${instanceId}-africa`;
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -77,18 +74,6 @@ export default function WankySpectrumNetwork() {
             <stop offset="0.5" stopColor="#d9eaf2" stopOpacity="0.76" />
             <stop offset="1" stopColor="#a9b0cf" stopOpacity="0.52" />
           </radialGradient>
-          <pattern id={dotPatternId} width="7" height="7" patternUnits="userSpaceOnUse">
-            <circle cx="1.5" cy="1.5" r="1" fill={`url(#${spectrumId})`} />
-          </pattern>
-          {AFRICA_COUNTRIES.map((country, index) => (
-            <path key={country.name} id={`${instanceId}-country-${index}`} d={country.path} />
-          ))}
-          <mask id={africaMaskId} maskUnits="userSpaceOnUse" x="150" y="35" width="380" height="390">
-            <rect x="150" y="35" width="380" height="390" fill="black" />
-            {AFRICA_COUNTRIES.map((country, index) => (
-              <use key={country.name} href={`#${instanceId}-country-${index}`} fill="white" />
-            ))}
-          </mask>
         </defs>
 
         <g aria-hidden="true">
@@ -98,45 +83,23 @@ export default function WankySpectrumNetwork() {
 
         <g className={styles.worldMap}>
           {networkAnimate(reduceMotion, "0;0;1;1;1;0.86;1", "0;0.18;0.38;0.87;0.91;0.99;1")}
-          {WORLD_CONTINENTS.filter((continent) => continent.name !== "Africa").map((continent) => (
-            <g key={continent.name}>
+          <g className={styles.countryFill}>
+            {WORLD_COUNTRIES.map((country, index) => (
               <path
-                className={styles.worldContinent}
-                d={continent.path}
+                key={index}
+                d={country}
                 fill={`url(#${instanceId}-surface)`}
               />
-              {continent.name !== "Japan" && continent.name !== "Greenland" && (
-                <path
-                  className={styles.worldContour}
-                  d={continent.path
-                    .replaceAll(" C", " L")
-                    .replaceAll(" M", " M")}
-                />
-              )}
-            </g>
-          ))}
-        </g>
-
-        <g className={styles.africaMap}>
-          {networkAnimate(reduceMotion, "1;1;1;1;1;0.86;1", "0;0.12;0.38;0.87;0.91;0.99;1")}
-          <g className={styles.countryFill}>
-            {AFRICA_COUNTRIES.map((country, index) => (
-              <use key={country.name} href={`#${instanceId}-country-${index}`} fill={`url(#${instanceId}-surface)`} />
             ))}
           </g>
           <g className={styles.countryBorders}>
-            {AFRICA_COUNTRIES.map((country, index) => (
-              <use key={country.name} href={`#${instanceId}-country-${index}`} />
+            {WORLD_COUNTRIES.map((country, index) => (
+              <path
+                key={index}
+                d={country}
+              />
             ))}
           </g>
-          <rect
-            x="150"
-            y="35"
-            width="380"
-            height="390"
-            fill={`url(#${dotPatternId})`}
-            mask={`url(#${africaMaskId})`}
-          />
         </g>
 
         <g className={styles.routes} aria-hidden="true">
