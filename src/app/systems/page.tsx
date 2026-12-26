@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   title: "Wanky Cloud — Managed Infrastructure",
   description:
     "Wanky Cloud is being developed around managed infrastructure, deployment workflows, storage, and reliable backend services, beginning with the needs of Wanky products.",
+  alternates: { canonical: "/systems" },
 };
 
 const capabilities = [
@@ -73,7 +74,7 @@ export default function SystemsPage() {
 
             <div className="mt-10 flex flex-wrap gap-4">
               <a
-                href="/interest?product=wanky-cloud"
+                href="/contact?product=wanky-cloud"
                 className="inline-flex items-center gap-3 rounded-full bg-black px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#FF4D94]"
               >
                 Discuss infrastructure needs
@@ -160,7 +161,7 @@ export default function SystemsPage() {
               offering infrastructure capabilities to other customers.
             </p>
             <a
-              href="/interest?product=wanky-cloud&goal=Ask%20a%20question"
+              href="/contact?product=wanky-cloud&goal=Ask%20a%20question"
               className="mt-7 inline-flex items-center gap-3 text-sm font-semibold text-white transition hover:text-[#FF4D94]"
             >
               Contact the team <ArrowRight size={16} />

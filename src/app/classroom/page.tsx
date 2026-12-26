@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Wanky Classroom — Digital Learning, Organized",
   description:
     "Wanky Classroom is an upcoming digital classroom platform for teachers and institutions to organize subjects, lessons, assignments, and assessments.",
+  alternates: { canonical: "/classroom" },
 };
 
 const capabilities = [
@@ -72,7 +73,7 @@ export default function ClassroomPage() {
 
             <div className="mt-10 flex flex-wrap gap-4">
               <a
-                href="/interest?product=partnership&goal=Join%20an%20early-access%20or%20feedback%20group&details=Wanky%20Classroom%20early%20access"
+                href="/contact?product=classroom&goal=Join%20an%20early-access%20or%20feedback%20group&details=Wanky%20Classroom%20early%20access"
                 className="inline-flex items-center gap-3 rounded-full bg-black px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#FF4D94]"
               >
                 Register your interest
@@ -153,7 +154,7 @@ export default function ClassroomPage() {
             committing to a wider feature set.
           </p>
           <a
-            href="/interest?product=partnership&goal=Ask%20a%20question&details=Wanky%20Classroom%20feedback"
+            href="/contact?product=classroom&goal=Ask%20a%20question&details=Wanky%20Classroom%20feedback"
             className="mt-8 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition hover:bg-[#FF4D94]"
           >
             Share your feedback

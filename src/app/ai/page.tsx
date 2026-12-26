@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Wanky AI — AI Engineering | Wanky Technologies",
   description:
     "Wanky AI is the AI engineering division of Wanky Technologies Ltd, focused on intelligent software, AI agents, automation, and a long-term direction in robotics.",
+  alternates: { canonical: "/ai" },
 };
 
 const focusAreas = [
@@ -143,7 +144,7 @@ export default function WankyAIPage() {
             </p>
           </div>
           <Link
-            href="/interest?product=wanky-ai"
+            href="/contact?product=wanky-ai"
             className="inline-flex shrink-0 items-center gap-3 rounded-md bg-[#FF4D94] px-6 py-4 text-sm font-semibold text-black transition hover:bg-white"
           >
             Contact Wanky <ArrowRight size={16} />

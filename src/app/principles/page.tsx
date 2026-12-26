@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   title: "Principles — Wanky Technologies",
   description:
     "The Wanky Technologies philosophy: understand people, focus on what matters, and make quality visible through dependable software and honest communication.",
+  alternates: { canonical: "/principles" },
 };
 
 const principles = [

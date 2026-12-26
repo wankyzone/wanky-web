@@ -81,7 +81,7 @@ export async function POST(request: NextRequest) {
         product, interests, name, email, organization: organization || null, role: role || null,
         goal, details: details || null, timeline: timeline || null, budget: budget || null,
         updates_consent: updatesConsent,
-        source_path: clean(body.sourcePath, 200) || "/interest",
+        source_path: clean(body.sourcePath, 200) || "/contact",
         status: "new",
       }),
       cache: "no-store",

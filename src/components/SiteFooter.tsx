@@ -37,32 +37,32 @@ const footerSections = [
       { label: "Wanky Classroom", href: "/classroom" },
       { label: "Wanky Cloud", href: "/systems" },
       { label: "Wanky AI", href: "/ai" },
-      { label: "Wanky Protect", href: "/contact" },
+      { label: "Wanky Protect", href: "/contact?product=wanky-protect" },
     ],
   },
   {
-    title: "Solutions",
+    title: "Services",
     links: [
-      { label: "Software engineering", href: "/get-started" },
-      { label: "Digital platforms", href: "/platform" },
-      { label: "Infrastructure", href: "/systems" },
-      { label: "Project inquiries", href: "/contact" },
+      { label: "Software Engineering", href: "/services" },
+      { label: "Digital Platforms", href: "/services" },
+      { label: "Cloud & Infrastructure", href: "/services" },
+      { label: "Identity & Security", href: "/services" },
     ],
   },
   {
     title: "Resources",
     links: [
       { label: "Blog", href: "/blog" },
-      { label: "Pricing", href: "/pricing" },
+      { label: "Engagements", href: "/engagements" },
       { label: "GitHub", href: "https://github.com/wankyzone" },
     ],
   },
   {
     title: "Company",
     links: [
+      { label: "About", href: "/about" },
       { label: "Our principles", href: "/principles" },
       { label: "Contact", href: "/contact" },
-      { label: "Get started", href: "/get-started" },
     ],
   },
 ];

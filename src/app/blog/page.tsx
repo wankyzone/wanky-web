@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Blog — Wanky Technologies",
   description:
     "Engineering notes and company updates from Wanky Technologies.",
+  alternates: { canonical: "/blog" },
 };
 
 export default function BlogPage() {

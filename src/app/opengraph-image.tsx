@@ -15,7 +15,8 @@ export default function OpenGraphImage() {
           display: "flex",
           width: "100%",
           height: "100%",
-          background: "#f3edf2",
+          background:
+            "linear-gradient(135deg, #fff 0%, #f5fbf8 48%, #f9edf4 100%)",
           color: "#1f1f1f",
           padding: "60px",
           flexDirection: "column",
@@ -30,7 +31,7 @@ export default function OpenGraphImage() {
             fontWeight: 600,
           }}
         >
-          Wanky
+          Wanky Technologies
         </div>
 
         <div
@@ -43,7 +44,7 @@ export default function OpenGraphImage() {
             marginBottom: 24,
           }}
         >
-          Internal systems and cloud software for modern businesses.
+          Born in Uyo. Building for the world.
         </div>
 
         <div
@@ -54,7 +55,7 @@ export default function OpenGraphImage() {
             color: "#444",
           }}
         >
-          Admin dashboards, internal tools, and automation systems.
+          Software engineering, digital platforms, cloud infrastructure and identity solutions.
         </div>
       </div>
     ),

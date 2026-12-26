@@ -8,7 +8,7 @@ const paths = [
   { id: "ers", name: "ERS", description: "Errand Runner System and marketplace updates", icon: Workflow },
   { id: "wanky-cloud", name: "Wanky Cloud", description: "Hosting and infrastructure interest", icon: Cloud },
   { id: "wanky-ai", name: "Wanky AI", description: "AI software, agents, and engineering", icon: Sparkles },
-  { id: "wanky-protect", name: "Wanky Protect", description: "Security and protection initiatives", icon: ShieldCheck },
+  { id: "wanky-protect", name: "Wanky Protect", description: "Identity, access management and security initiatives", icon: ShieldCheck },
   { id: "software-services", name: "Software & engineering", description: "Product development, integrations, or technical work", icon: Code2 },
   { id: "partnership", name: "Business partnership", description: "Collaboration, strategic partners, or business development", icon: Mail },
   { id: "investment", name: "Investment opportunities", description: "Investment, funding, or strategic capital conversations", icon: Sparkles },
@@ -25,7 +25,7 @@ type FormState = {
   role: string; goal: string; details: string; timeline: string; budget: string;
   updatesConsent: boolean; website: string; sourcePath: string;
 };
-const initial: FormState = { product: "", interests: [], name: "", email: "", organization: "", role: "", goal: "", details: "", timeline: "", budget: "", updatesConsent: false, website: "", sourcePath: "/get-started" };
+const initial: FormState = { product: "", interests: [], name: "", email: "", organization: "", role: "", goal: "", details: "", timeline: "", budget: "", updatesConsent: false, website: "", sourcePath: "/contact" };
 function subscribeToLocation(onChange: () => void) {
   window.addEventListener("popstate", onChange);
   return () => window.removeEventListener("popstate", onChange);
@@ -39,7 +39,7 @@ function formFromLocation(location: string): FormState {
   const requested = [...query.getAll("interest"), ...(query.get("interests") || "").split(",").filter(Boolean), query.get("product") || ""];
   const interests = [...new Set(requested.filter((value) => paths.some((path) => path.id === value)))];
   const goal = query.get("goal") || "";
-  return { ...initial, product: interests[0] || "", interests, goal: goals.includes(goal) ? goal : "", details: (query.get("details") || "").slice(0, 3000), sourcePath: pathname || "/get-started" };
+  return { ...initial, product: interests[0] || "", interests, goal: goals.includes(goal) ? goal : "", details: (query.get("details") || "").slice(0, 3000), sourcePath: pathname || "/contact" };
 }
 
 export default function InterestOnboarding() {
@@ -74,7 +74,7 @@ export default function InterestOnboarding() {
   };
 
   if (status === "success") return (
-    <main className="min-h-[70vh] bg-white px-6 py-24 text-zinc-950">
+    <div className="min-h-[70vh] bg-white px-6 py-24 text-zinc-950">
       <section className="mx-auto max-w-2xl rounded-[2rem] border border-zinc-200 p-8 text-center shadow-sm sm:p-14">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600"><CheckCircle2 size={32} /></div>
         <p className="mt-7 text-xs font-bold uppercase tracking-[0.24em] text-[#D92D78]">Submission received</p>
@@ -83,11 +83,11 @@ export default function InterestOnboarding() {
         {form.interests.includes("ers") && <p className="mt-5 text-sm text-zinc-500">This inquiry is separate from the official ERS waitlist. You can still visit the <a className="underline underline-offset-4" href="https://ers.wankysoftware.com" target="_blank" rel="noreferrer">ERS website</a> for its current signup options.</p>}
         <div className="mt-8"><Link href="/" className="text-sm font-semibold text-zinc-500 hover:text-black">Return to Wanky</Link></div>
       </section>
-    </main>
+    </div>
   );
 
   return (
-    <main className="min-h-screen bg-white text-zinc-950">
+    <div className="min-h-screen bg-white text-zinc-950">
       <section className="border-b border-zinc-100 bg-[#08080A] text-white">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.22em] text-white/70"><span className="h-1.5 w-1.5 rounded-full bg-[#FF4D94]" /> Wanky interest</p>
@@ -143,6 +143,6 @@ export default function InterestOnboarding() {
         </div>
         <aside className="h-fit rounded-3xl bg-zinc-50 p-6 sm:p-7"><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D92D78]">Your path</p><h3 className="mt-3 text-xl font-bold">{selected.length ? `${selected.length} area${selected.length === 1 ? "" : "s"} selected` : "Choose your interests"}</h3><ul className="mt-2 space-y-2 text-sm leading-6 text-zinc-600">{selected.length ? selected.map((item) => <li key={item.id}>• {item.name}</li>) : <li>Choose one or more areas that match your inquiry.</li>}</ul><div className="mt-6 border-t border-zinc-200 pt-5"><p className="text-sm font-semibold">What happens next?</p><ul className="mt-3 space-y-3 text-sm leading-6 text-zinc-600"><li>1. Your inquiry is sent through our secure submission endpoint.</li><li>2. The Wanky team is notified by email when delivery is configured.</li><li>3. We review it and follow up where appropriate.</li></ul></div><p className="mt-6 text-xs leading-5 text-zinc-400">Interested in ERS? This form is separate from the official ERS waitlist.</p></aside>
       </section>
-    </main>
+    </div>
   );
 }

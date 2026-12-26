@@ -3,6 +3,30 @@
 
 :root {
   color-scheme: light;
+  --public-page: #ffffff;
+  --public-surface: #ffffff;
+  --public-surface-muted: #f7f7f6;
+  --public-surface-raised: #ffffff;
+  --public-text: #121212;
+  --public-text-strong: #18181b;
+  --public-text-muted: #52525b;
+  --public-text-subtle: #71717a;
+  --public-border: #e4e4e7;
+  --public-border-strong: #d4d4d8;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --public-page: #0d0d10;
+  --public-surface: #121216;
+  --public-surface-muted: #17171c;
+  --public-surface-raised: #1b1b21;
+  --public-text: #f4f4f5;
+  --public-text-strong: #fafafa;
+  --public-text-muted: #d4d4d8;
+  --public-text-subtle: #a1a1aa;
+  --public-border: #303038;
+  --public-border-strong: #484850;
 }
 
 html,
@@ -11,8 +35,111 @@ body {
 }
 
 body {
-  color: var(--wanky-near-black);
-  background: var(--wanky-white);
+  color: var(--public-text);
+  background: var(--public-page);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] main {
+  background: var(--public-page);
+  color: var(--public-text);
+}
+
+/* Public-theme utility compatibility layer for existing Tailwind surfaces. */
+html[data-theme="dark"] .bg-white {
+  background-color: var(--public-surface) !important;
+}
+
+html[data-theme="dark"] .bg-zinc-50,
+html[data-theme="dark"] .bg-slate-50,
+html[data-theme="dark"] [class*="bg-[#f7f7f6]"] {
+  background-color: var(--public-surface-muted) !important;
+}
+
+html[data-theme="dark"] .bg-zinc-100,
+html[data-theme="dark"] .bg-slate-100 {
+  background-color: #27272e !important;
+}
+
+html[data-theme="dark"] .bg-zinc-950,
+html[data-theme="dark"] .bg-\[\#08080A\] {
+  background-color: #09090c !important;
+}
+
+html[data-theme="dark"] .text-zinc-950,
+html[data-theme="dark"] .text-black,
+html[data-theme="dark"] .text-slate-950,
+html[data-theme="dark"] .text-zinc-900 {
+  color: var(--public-text-strong) !important;
+}
+
+html[data-theme="dark"] .text-zinc-800 {
+  color: #ededf0 !important;
+}
+
+html[data-theme="dark"] .text-zinc-700,
+html[data-theme="dark"] .text-slate-700,
+html[data-theme="dark"] .text-zinc-600,
+html[data-theme="dark"] .text-slate-600 {
+  color: var(--public-text-muted) !important;
+}
+
+html[data-theme="dark"] .text-zinc-500,
+html[data-theme="dark"] .text-slate-500,
+html[data-theme="dark"] .text-zinc-400,
+html[data-theme="dark"] .text-slate-400 {
+  color: var(--public-text-subtle) !important;
+}
+
+html[data-theme="dark"] .border-zinc-100,
+html[data-theme="dark"] .border-zinc-200,
+html[data-theme="dark"] .border-slate-100,
+html[data-theme="dark"] .border-slate-200,
+html[data-theme="dark"] .border-zinc-300 {
+  border-color: var(--public-border) !important;
+}
+
+html[data-theme="dark"] header {
+  background-color: rgb(13 13 16 / 94%) !important;
+  border-color: var(--public-border) !important;
+}
+
+html[data-theme="dark"] footer {
+  background-color: var(--public-page) !important;
+  border-color: var(--public-border) !important;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  color: var(--public-text);
+  background-color: var(--public-surface-raised);
+  border-color: var(--public-border);
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: var(--public-text-subtle);
+}
+
+html[data-theme="dark"] .from-white {
+  --tw-gradient-from: #111114 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(17 17 20 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+html[data-theme="dark"] .via-\[\#fbfffd\],
+html[data-theme="dark"] .via-\[\#f2fbf6\] {
+  --tw-gradient-to: rgb(17 17 20 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #151c19 var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
 }
 
 ::selection {

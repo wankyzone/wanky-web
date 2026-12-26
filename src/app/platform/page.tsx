@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   title: "ERS — Errand Runner System | Wanky Technologies",
   description:
     "ERS is Wanky's logistics marketplace connecting clients who need errands completed with runners who can fulfil them. Built with a focus on Lagos, Nigeria.",
+  alternates: { canonical: "/platform" },
 };
 
 const capabilities = [
@@ -114,7 +115,7 @@ export default function PlatformPage() {
               </a>
 
               <Link
-                href="/interest?product=ers"
+                href="/contact?product=ers"
                 className="inline-flex items-center gap-3 rounded-full border border-zinc-200 px-7 py-4 text-sm font-semibold transition hover:border-black"
               >
                 Contact Wanky

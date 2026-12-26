@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import InterestOnboarding from "@/components/InterestOnboarding";
+import { permanentRedirect } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Get Started — Wanky Technologies",
@@ -7,6 +7,16 @@ export const metadata: Metadata = {
     "Tell Wanky what you are interested in. Choose a product or collaboration path and share what you need through a guided onboarding flow.",
 };
 
-export default function InterestPage() {
-  return <InterestOnboarding />;
+export default async function InterestPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (Array.isArray(value)) value.forEach((item) => query.append(key, item));
+    else if (value) query.set(key, value);
+  }
+  permanentRedirect(`/contact${query.size ? `?${query.toString()}` : ""}`);
 }

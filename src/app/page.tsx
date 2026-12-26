@@ -86,37 +86,33 @@ const products: Product[] = [
 const solutions = [
   {
     number: "01",
-    title: "Software engineering",
-    description:
-      "Thoughtful engineering for defined problems—from early product decisions through implementation and validation.",
+    title: "Software Engineering",
+    description: "Custom software, application development, integrations and focused technical engineering.",
     icon: Code2,
   },
   {
     number: "02",
-    title: "Digital products",
-    description:
-      "Connected platforms shaped around real people, clear workflows and the needs of the teams using them.",
+    title: "Digital Platforms",
+    description: "Websites, web applications and business platforms built around clear workflows.",
     icon: Blocks,
   },
   {
     number: "03",
-    title: "Infrastructure",
-    description:
-      "Practical foundations for deploying and operating software, with Wanky Cloud still under development.",
+    title: "Cloud & Infrastructure",
+    description: "Practical architecture, migration planning and infrastructure within our delivery capability.",
     icon: Cloud,
   },
   {
     number: "04",
-    title: "Emerging technology",
-    description:
-      "Measured exploration of AI and automation, grounded in useful applications rather than untested promises.",
-    icon: Sparkles,
+    title: "Identity & Security",
+    description: "Authentication, access management and security engineering for business systems.",
+    icon: ShieldCheck,
   },
 ];
 
 export default function Home() {
   return (
-    <div className="bg-white text-[var(--wanky-near-black)]">
+    <main className="bg-white text-[var(--wanky-near-black)]">
       <section className="relative isolate overflow-hidden bg-gradient-to-br from-white via-[#fbfffd] to-[#f2fbf6] text-[var(--wanky-near-black)]">
         <div
           aria-hidden="true"
@@ -126,24 +122,22 @@ export default function Home() {
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-[var(--wanky-mint)]/70 bg-white/70 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-600">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--wanky-coral)]" />
-              Wanky Technologies
+              Wanky Technologies · Nigeria
             </p>
             <h1 className="mt-8 max-w-3xl text-[clamp(3.25rem,6.8vw,6.35rem)] font-semibold leading-[0.95] tracking-[-0.06em]">
-              Building the technology
-              <span className="mt-2 block text-zinc-500">behind tomorrow.</span>
+              Born in Uyo.
+              <span className="mt-2 block text-zinc-500">Building for the world.</span>
             </h1>
             <p className="mt-7 max-w-xl text-base leading-7 text-zinc-600 sm:text-lg sm:leading-8">
-              We build software products, digital platforms and technology
-              infrastructure to help businesses and people move forward.
-              Practical work, built with care for problems that matter and
-              platforms that can scale.
+              Wanky Technologies helps organisations solve business problems with custom software,
+              digital platforms and practical cloud and identity engineering.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
-                href="/get-started"
+                href="/contact"
                 className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-[var(--wanky-near-black)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-zinc-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-800"
               >
-                Start a conversation
+                Start a project conversation
                 <ArrowRight
                   aria-hidden="true"
                   size={16}
@@ -151,18 +145,18 @@ export default function Home() {
                 />
               </Link>
               <Link
-                href="/platform"
+                href="/services"
                 className="inline-flex min-h-12 items-center rounded-full border border-zinc-300 bg-white/60 px-6 py-3 text-sm font-semibold text-zinc-800 transition-colors hover:border-zinc-500 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-800"
               >
-                Explore our products
+                Explore our services
               </Link>
             </div>
             <div className="mt-10 flex flex-wrap gap-x-5 gap-y-2 border-t border-zinc-200 pt-5 text-xs text-zinc-500 sm:gap-x-7">
-              <span>Software products</span>
+              <span>Custom software</span>
               <span aria-hidden="true" className="text-[var(--wanky-purple)]">/</span>
               <span>Digital platforms</span>
               <span aria-hidden="true" className="text-[var(--wanky-coral)]">/</span>
-              <span>Infrastructure</span>
+              <span>Cloud & identity</span>
             </div>
           </div>
 
@@ -187,10 +181,9 @@ export default function Home() {
           </div>
           <div className="max-w-3xl">
             <p className="text-lg leading-8 text-zinc-700">
-              Wanky Technologies is building a portfolio of software products,
-              operational systems and infrastructure. We start by understanding
-              the people, workflows and constraints behind a problem, then shape
-              technology around what will make a practical difference.
+              Wanky Technologies is a Nigerian software engineering company building for global markets.
+              We start with the people, workflows and constraints behind a problem, then shape technology
+              around a practical, agreed outcome.
             </p>
             <div className="mt-8 grid gap-6 border-t border-zinc-200 pt-6 sm:grid-cols-2">
               <div>
@@ -209,10 +202,10 @@ export default function Home() {
               </div>
             </div>
             <Link
-              href="/principles"
+              href="/about"
               className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 transition-colors hover:text-zinc-500"
             >
-              Read our engineering principles
+              Meet Wanky Technologies
               <ArrowRight aria-hidden="true" size={15} />
             </Link>
           </div>
@@ -304,12 +297,11 @@ export default function Home() {
             How we build
           </p>
           <h2 className="mt-5 text-3xl font-semibold tracking-tight sm:text-5xl">
-            Technology shaped around the work it needs to do.
+            The capabilities to move a serious project forward.
           </h2>
           <p className="mt-5 max-w-xl text-base leading-7 text-zinc-600">
-            We bring together engineering, product thinking and operational
-            context. The right solution depends on the problem—not a preset
-            stack or a claim that one approach fits everything.
+            We bring engineering, product thinking and operational context to each engagement.
+            We confirm the scope and constraints before promising a solution or delivery approach.
           </p>
         </div>
 
@@ -342,7 +334,7 @@ export default function Home() {
           })}
         </div>
         <Link
-          href="/get-started"
+          href="/contact"
           className="mt-8 inline-flex items-center gap-2 rounded-full bg-[var(--wanky-near-black)] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-800"
         >
           Explore a project with us
@@ -398,7 +390,7 @@ export default function Home() {
             </p>
           </div>
           <Link
-            href="/get-started"
+            href="/contact"
             className="relative mt-8 inline-flex min-h-12 shrink-0 items-center gap-3 rounded-full bg-[var(--wanky-near-black)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-zinc-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-800 lg:mt-0"
           >
             Get started
@@ -406,6 +398,6 @@ export default function Home() {
           </Link>
         </div>
       </section>
-    </div>
+    </main>
   );
 }

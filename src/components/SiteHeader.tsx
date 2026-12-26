@@ -4,12 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { WankyMark } from "@/components/WankyMark";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const navigation = [
+  { label: "Services", href: "/services" },
+  { label: "About", href: "/about" },
   { label: "Products", href: "/#products" },
-  { label: "Solutions", href: "/#solutions" },
-  { label: "Company", href: "/#company" },
-  { label: "Resources", href: "/blog" },
+  { label: "Engagements", href: "/engagements" },
+  { label: "Insights", href: "/blog" },
 ];
 
 export default function SiteHeader() {
@@ -52,8 +54,9 @@ export default function SiteHeader() {
               {item.label}
             </Link>
           ))}
+          <ThemeToggle />
           <Link
-            href="/get-started"
+            href="/contact"
             className="rounded-full bg-[var(--wanky-near-black)] px-5 py-3 text-xs font-semibold text-white transition-colors hover:bg-zinc-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-800"
           >
             Start a project
@@ -61,8 +64,9 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2 lg:hidden">
+          <ThemeToggle />
           <Link
-            href="/get-started"
+            href="/contact"
             className="rounded-full bg-[var(--wanky-near-black)] px-4 py-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-zinc-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-800"
           >
             Get started
