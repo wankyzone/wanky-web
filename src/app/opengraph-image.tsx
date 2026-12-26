@@ -44,7 +44,7 @@ export default function OpenGraphImage() {
             marginBottom: 24,
           }}
         >
-          Born in Uyo. Building for the world.
+          We build technology that moves businesses forward.
         </div>
 
         <div

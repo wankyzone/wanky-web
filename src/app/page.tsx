@@ -122,11 +122,11 @@ export default function Home() {
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-[var(--wanky-mint)]/70 bg-white/70 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-600">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--wanky-coral)]" />
-              Wanky Technologies · Nigeria
+              Wanky Technologies
             </p>
             <h1 className="mt-8 max-w-3xl text-[clamp(3.25rem,6.8vw,6.35rem)] font-semibold leading-[0.95] tracking-[-0.06em]">
-              Born in Uyo.
-              <span className="mt-2 block text-zinc-500">Building for the world.</span>
+              We build technology
+              <span className="mt-2 block text-zinc-500">that moves businesses forward.</span>
             </h1>
             <p className="mt-7 max-w-xl text-base leading-7 text-zinc-600 sm:text-lg sm:leading-8">
               Wanky Technologies helps organisations solve business problems with custom software,

@@ -13,12 +13,12 @@ export const metadata: Metadata = {
     template: "%s — Wanky Technologies",
   },
   description:
-    "Wanky Technologies is a Nigerian software engineering company delivering custom software, digital platforms, cloud infrastructure and identity solutions.",
+    "Wanky Technologies provides software engineering, digital platforms, cloud infrastructure and identity and security services for businesses.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Wanky Technologies — Born in Uyo. Building for the world.",
+    title: "Wanky Technologies — We build technology that moves businesses forward.",
     description:
       "Custom software, digital platforms, cloud infrastructure and identity solutions from a Nigerian technology company building for global markets.",
     url: "/",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wanky Technologies — Born in Uyo. Building for the world.",
+    title: "Wanky Technologies — We build technology that moves businesses forward.",
     description:
       "Custom software, digital platforms, cloud infrastructure and identity solutions.",
   },
@@ -48,14 +48,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var p=location.pathname||'/';if(p.indexOf('/founder')===0){document.documentElement.removeAttribute('data-theme');return}var s=localStorage.getItem('wanky-theme');var t=s==='light'||s==='dark'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();`,
-          }}
-        />
-      </head>
+    <html lang="en" className="scroll-smooth">
       <body
         className={`${inter.className} antialiased selection:bg-[var(--wanky-pink)] selection:text-[var(--wanky-near-black)]`}
       >

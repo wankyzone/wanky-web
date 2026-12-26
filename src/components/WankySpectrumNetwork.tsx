@@ -6,28 +6,15 @@ import { WORLD_CONTINENTS } from "./world-geography";
 import styles from "./WankySpectrumNetwork.module.css";
 
 const ANIMATION_DURATION = "24s";
-const origin = { cx: 318, cy: 194 };
 
-const routeDefinitions = [
-  { name: "africa-west", path: "M318 194 C300 188 278 182 258 176", reveal: 0.12 },
-  { name: "africa-east", path: "M318 194 C340 206 365 218 390 220", reveal: 0.16 },
-  { name: "africa-south", path: "M318 194 C330 248 340 300 346 342", reveal: 0.2 },
-  { name: "europe", path: "M318 194 C326 150 362 102 386 88", reveal: 0.32 },
-  { name: "asia", path: "M318 194 C392 158 497 125 592 112", reveal: 0.42 },
-  { name: "north-america", path: "M318 194 C260 138 178 112 108 112", reveal: 0.52 },
-  { name: "south-america", path: "M318 194 C286 242 246 316 219 366", reveal: 0.62 },
-  { name: "oceania", path: "M318 194 C407 222 523 302 592 346", reveal: 0.72 },
-] as const;
-
-const nodes = [
-  { cx: 258, cy: 176, name: "West Africa", reveal: 0.12 },
-  { cx: 390, cy: 220, name: "East Africa", reveal: 0.16 },
-  { cx: 346, cy: 342, name: "Southern Africa", reveal: 0.2 },
-  { cx: 386, cy: 88, name: "Europe", reveal: 0.32 },
-  { cx: 592, cy: 112, name: "Asia", reveal: 0.42 },
-  { cx: 108, cy: 112, name: "North America", reveal: 0.52 },
-  { cx: 219, cy: 366, name: "South America", reveal: 0.62 },
-  { cx: 592, cy: 346, name: "Oceania", reveal: 0.72 },
+const routes = [
+  { name: "africa-east", path: "M338 205 C365 210 392 221 420 232", reveal: 0.14 },
+  { name: "africa-south", path: "M338 205 C348 256 356 310 354 366", reveal: 0.18 },
+  { name: "europe", path: "M338 205 C348 151 374 105 398 86", reveal: 0.28 },
+  { name: "asia", path: "M338 205 C420 168 516 132 598 124", reveal: 0.38 },
+  { name: "north-america", path: "M338 205 C272 144 194 116 116 116", reveal: 0.48 },
+  { name: "south-america", path: "M338 205 C303 258 260 342 226 398", reveal: 0.58 },
+  { name: "oceania", path: "M338 205 C430 250 548 322 614 358", reveal: 0.68 },
 ] as const;
 
 function networkAnimate(
@@ -72,21 +59,26 @@ export default function WankySpectrumNetwork() {
         role="img"
         aria-labelledby={`${instanceId}-title ${instanceId}-description`}
       >
-        <title id={`${instanceId}-title`}>Wanky Spectrum global network</title>
+        <title id={`${instanceId}-title`}>Wanky Spectrum global technology network</title>
         <desc id={`${instanceId}-description`}>
-          The network begins across Africa at Uyo, Nigeria, then expands across Europe,
-          Asia, North America, South America and Oceania.
+          A connected global network spanning Africa, Europe, Asia, North America,
+          South America and Oceania.
         </desc>
         <defs>
           <linearGradient id={spectrumId} x1="25" y1="230" x2="650" y2="230" gradientUnits="userSpaceOnUse">
             <stop offset="0" stopColor="#91E3C0" />
-            <stop offset="0.25" stopColor="#A8BFFF" />
+            <stop offset="0.24" stopColor="#A8BFFF" />
             <stop offset="0.5" stopColor="#C5A9F5" />
-            <stop offset="0.75" stopColor="#F5A6C8" />
+            <stop offset="0.74" stopColor="#F5A6C8" />
             <stop offset="1" stopColor="#F5B8AE" />
           </linearGradient>
-          <pattern id={dotPatternId} width="8" height="8" patternUnits="userSpaceOnUse">
-            <circle cx="2.5" cy="2.5" r="1.7" fill={`url(#${spectrumId})`} />
+          <radialGradient id={`${instanceId}-surface`} cx="45%" cy="38%" r="70%">
+            <stop offset="0" stopColor="#f8ffff" stopOpacity="0.95" />
+            <stop offset="0.5" stopColor="#d9eaf2" stopOpacity="0.76" />
+            <stop offset="1" stopColor="#a9b0cf" stopOpacity="0.52" />
+          </radialGradient>
+          <pattern id={dotPatternId} width="7" height="7" patternUnits="userSpaceOnUse">
+            <circle cx="1.5" cy="1.5" r="1" fill={`url(#${spectrumId})`} />
           </pattern>
           {AFRICA_COUNTRIES.map((country, index) => (
             <path key={country.name} id={`${instanceId}-country-${index}`} d={country.path} />
@@ -100,26 +92,36 @@ export default function WankySpectrumNetwork() {
         </defs>
 
         <g aria-hidden="true">
-          <circle className={styles.orbit} cx="324" cy="228" r="205" />
-          <circle className={styles.orbitInner} cx="324" cy="228" r="174" />
+          <ellipse className={styles.orbit} cx="340" cy="230" rx="320" ry="205" />
+          <ellipse className={styles.orbitInner} cx="340" cy="230" rx="280" ry="174" />
         </g>
 
         <g className={styles.worldMap}>
-          {networkAnimate(reduceMotion, "0;0;1;1;1;0;0", "0;0.24;0.42;0.87;0.91;0.99;1")}
+          {networkAnimate(reduceMotion, "0;0;1;1;1;0.86;1", "0;0.18;0.38;0.87;0.91;0.99;1")}
           {WORLD_CONTINENTS.filter((continent) => continent.name !== "Africa").map((continent) => (
-            <path
-              key={continent.name}
-              className={styles.worldContinent}
-              d={continent.path}
-            />
+            <g key={continent.name}>
+              <path
+                className={styles.worldContinent}
+                d={continent.path}
+                fill={`url(#${instanceId}-surface)`}
+              />
+              {continent.name !== "Japan" && continent.name !== "Greenland" && (
+                <path
+                  className={styles.worldContour}
+                  d={continent.path
+                    .replaceAll(" C", " L")
+                    .replaceAll(" M", " M")}
+                />
+              )}
+            </g>
           ))}
         </g>
 
         <g className={styles.africaMap}>
-          {networkAnimate(reduceMotion, "1;1;1;1;1;0.86;1", "0;0.18;0.42;0.87;0.91;0.99;1")}
+          {networkAnimate(reduceMotion, "1;1;1;1;1;0.86;1", "0;0.12;0.38;0.87;0.91;0.99;1")}
           <g className={styles.countryFill}>
             {AFRICA_COUNTRIES.map((country, index) => (
-              <use key={country.name} href={`#${instanceId}-country-${index}`} fill={`url(#${spectrumId})`} />
+              <use key={country.name} href={`#${instanceId}-country-${index}`} fill={`url(#${instanceId}-surface)`} />
             ))}
           </g>
           <g className={styles.countryBorders}>
@@ -138,7 +140,7 @@ export default function WankySpectrumNetwork() {
         </g>
 
         <g className={styles.routes} aria-hidden="true">
-          {routeDefinitions.map((route) => {
+          {routes.map((route) => {
             const routeId = `${instanceId}-route-${route.name}`;
             const revealEnd = route.reveal + 0.08;
             return (
@@ -150,52 +152,39 @@ export default function WankySpectrumNetwork() {
                 pathLength="1"
                 stroke={`url(#${spectrumId})`}
               >
-                {networkAnimate(
-                  reduceMotion,
-                  `1;1;0;0;0;1;1`,
-                  `0;${route.reveal};${revealEnd};0.87;0.91;0.99;1`,
-                  "stroke-dashoffset",
-                )}
-                {networkAnimate(
-                  reduceMotion,
-                  `0;0;0.72;0.72;0.72;0;0`,
-                  `0;${route.reveal};${revealEnd};0.87;0.91;0.99;1`,
-                  "opacity",
-                )}
+                {networkAnimate(reduceMotion, "1;1;0;0;0;1;1", `0;${route.reveal};${revealEnd};0.87;0.91;0.99;1`, "stroke-dashoffset")}
+                {networkAnimate(reduceMotion, "0;0;0.72;0.72;0.72;0;0", `0;${route.reveal};${revealEnd};0.87;0.91;0.99;1`, "opacity")}
               </path>
             );
           })}
         </g>
 
         <g aria-hidden="true">
-          {nodes.map((node) => (
-            <g key={node.name} className={styles.node} transform={`translate(${node.cx} ${node.cy})`}>
-              {networkAnimate(reduceMotion, `0;0;1;1;1;0;0`, `0;${node.reveal};${node.reveal + 0.025};0.87;0.91;0.99;1`)}
-              <circle className={styles.nodeHalo} r="12" />
+          {[
+            { cx: 420, cy: 232, reveal: 0.14 },
+            { cx: 354, cy: 366, reveal: 0.18 },
+            { cx: 398, cy: 86, reveal: 0.28 },
+            { cx: 598, cy: 124, reveal: 0.38 },
+            { cx: 116, cy: 116, reveal: 0.48 },
+            { cx: 226, cy: 398, reveal: 0.58 },
+            { cx: 614, cy: 358, reveal: 0.68 },
+          ].map((node) => (
+            <g key={`${node.cx}-${node.cy}`} className={styles.node} transform={`translate(${node.cx} ${node.cy})`}>
+              {networkAnimate(reduceMotion, "0;0;1;1;1;0;0", `0;${node.reveal};${node.reveal + 0.025};0.87;0.91;0.99;1`)}
+              <circle className={styles.nodeHalo} r="11" />
               <circle className={styles.nodeCore} r="3.5" />
             </g>
           ))}
-          <g className={styles.origin} transform={`translate(${origin.cx} ${origin.cy})`}>
-            {networkAnimate(reduceMotion, "0;1;1;1;1;1;1", "0;0.06;0.12;0.87;0.91;0.99;1")}
-            <circle className={styles.originHalo} r="18" />
-            <circle className={styles.originCore} r="5" />
-          </g>
-        </g>
-
-        <g className={styles.originLabel} aria-label="Uyo, Nigeria">
-          {networkAnimate(reduceMotion, "0;0;1;1;1;0.9;1", "0;0.06;0.12;0.87;0.91;0.99;1")}
-          <text x="332" y="190">Uyo</text>
-          <text className={styles.originSubtext} x="332" y="204">Nigeria</text>
         </g>
 
         {!reduceMotion && (
           <g className={styles.particles} aria-hidden="true">
-            {routeDefinitions.map((route) => {
+            {routes.map((route) => {
               const routeId = `${instanceId}-route-${route.name}`;
               const start = Math.max(route.reveal - 0.015, 0);
               const end = route.reveal + 0.08;
               return (
-                <circle key={route.name} className={styles.particle} r="3">
+                <circle key={route.name} className={styles.particle} r="2.5">
                   <animateMotion dur={ANIMATION_DURATION} repeatCount="indefinite" keyTimes={`0;${start};${route.reveal};${end};0.87;1`} keyPoints="0;0;0;1;1;1" calcMode="linear">
                     <mpath href={`#${routeId}`} />
                   </animateMotion>

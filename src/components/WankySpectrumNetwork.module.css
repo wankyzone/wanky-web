@@ -38,12 +38,21 @@
 }
 
 .worldContinent {
-  fill: var(--wanky-sky-blue);
-  fill-opacity: 0.12;
-  stroke: var(--wanky-purple);
-  stroke-width: 1.25;
+  fill-opacity: 0.94;
+  stroke: var(--wanky-sky-blue);
+  stroke-width: 1.8;
   stroke-linejoin: round;
-  stroke-opacity: 0.48;
+  stroke-opacity: 0.82;
+  filter: drop-shadow(0 5px 7px rgb(197 169 245 / 16%));
+}
+
+.worldContour {
+  fill: none;
+  stroke: var(--wanky-purple);
+  stroke-width: 0.75;
+  stroke-opacity: 0.46;
+  stroke-dasharray: 2 4;
+  pointer-events: none;
 }
 
 .africaMap {
@@ -78,7 +87,7 @@
 }
 
 .countryFill {
-  opacity: 0.56;
+  opacity: 0.72;
 }
 
 .countryBorders {
@@ -127,46 +136,6 @@
   opacity: 0;
   filter: drop-shadow(0 0 3px var(--wanky-purple))
     drop-shadow(0 0 7px var(--wanky-pink));
-}
-
-.origin {
-  pointer-events: none;
-}
-
-.originHalo {
-  fill: var(--wanky-pink);
-  fill-opacity: 0.38;
-  stroke: var(--wanky-coral);
-  stroke-opacity: 0.7;
-  stroke-width: 1;
-  filter: drop-shadow(0 0 8px rgb(245 166 200 / 45%));
-}
-
-.originCore {
-  fill: var(--wanky-near-black);
-  stroke: white;
-  stroke-width: 2;
-  filter: drop-shadow(0 0 5px var(--wanky-pink));
-}
-
-.originLabel {
-  fill: var(--wanky-near-black);
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 700;
-  paint-order: stroke;
-  stroke: var(--wanky-white);
-  stroke-width: 4px;
-  stroke-linejoin: round;
-}
-
-.originSubtext {
-  fill: #71717a;
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  stroke-width: 3px;
 }
 
 .symbolOne,
@@ -220,46 +189,7 @@
   }
 
   .worldMap,
-  .africaMap,
-  .origin,
-  .originLabel {
+  .africaMap {
     opacity: 1;
   }
-}
-
-html[data-theme="dark"] .worldContinent {
-  fill: var(--wanky-sky-blue);
-  fill-opacity: 0.18;
-  stroke: var(--wanky-purple);
-  stroke-opacity: 0.72;
-}
-
-html[data-theme="dark"] .orbit,
-html[data-theme="dark"] .orbitInner,
-html[data-theme="dark"] .backgroundArc {
-  stroke: rgb(244 244 245 / 10%);
-}
-
-html[data-theme="dark"] .countryBorders {
-  stroke: #f4f4f5;
-  stroke-opacity: 0.72;
-}
-
-html[data-theme="dark"] .nodeCore {
-  fill: #f4f4f5;
-  stroke: var(--wanky-near-black);
-}
-
-html[data-theme="dark"] .originCore {
-  fill: #f4f4f5;
-  stroke: var(--wanky-near-black);
-}
-
-html[data-theme="dark"] .originLabel {
-  fill: #f4f4f5;
-  stroke: var(--wanky-near-black);
-}
-
-html[data-theme="dark"] .originSubtext {
-  fill: #d4d4d8;
 }

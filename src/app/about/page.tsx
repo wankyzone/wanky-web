@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about Wanky Technologies, a Nigerian technology company born in Uyo and building software for global markets.",
+    "Learn about Wanky Technologies, a Nigerian technology company building software and digital platforms for global markets.",
   alternates: { canonical: "/about" },
 };
 
@@ -16,7 +16,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-6 py-20 sm:py-28">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500">About Wanky Technologies</p>
           <h1 className="mt-5 max-w-5xl text-5xl font-semibold leading-[0.98] tracking-[-0.05em] sm:text-7xl">
-            Born in Uyo. <span className="text-zinc-400">Building for the world.</span>
+            Nigerian engineering. <span className="text-zinc-400">Global standards.</span>
           </h1>
           <p className="mt-8 max-w-3xl text-lg leading-8 text-zinc-600">
             Wanky Technologies Ltd is a Nigerian technology company creating software, digital platforms and practical technology capabilities for global markets.
