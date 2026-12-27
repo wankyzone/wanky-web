@@ -6,6 +6,7 @@
   min-width: 0;
   margin: 0;
   overflow: hidden;
+  max-width: 720px;
 }
 
 .figure::before {
@@ -109,6 +110,26 @@
   stroke-width: 1.5;
 }
 
+.origin {
+  pointer-events: none;
+}
+
+.originHalo {
+  fill: var(--wanky-pink);
+  fill-opacity: 0.34;
+  stroke: var(--wanky-coral);
+  stroke-opacity: 0.72;
+  stroke-width: 1;
+  filter: drop-shadow(0 0 6px rgb(245 166 200 / 38%));
+}
+
+.originCore {
+  fill: var(--wanky-near-black);
+  stroke: white;
+  stroke-width: 1.8;
+  filter: drop-shadow(0 0 4px var(--wanky-pink));
+}
+
 .particle {
   fill: white;
   opacity: 0;
@@ -168,5 +189,17 @@
 
   .worldMap {
     opacity: 1;
+  }
+
+  .origin,
+  .originHalo,
+  .originCore {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 639px) {
+  .figure {
+    max-width: 520px;
   }
 }

@@ -160,7 +160,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mx-auto w-full max-w-[600px] lg:max-w-none">
+          <div className="mx-auto w-full max-w-[720px] lg:max-w-none">
             <WankySpectrumNetwork />
           </div>
         </div>

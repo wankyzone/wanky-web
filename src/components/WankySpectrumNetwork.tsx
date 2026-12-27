@@ -5,15 +5,18 @@ import { WORLD_COUNTRIES } from "./world-countries";
 import styles from "./WankySpectrumNetwork.module.css";
 
 const ANIMATION_DURATION = "24s";
+const nigeriaOrigin = { cx: 354, cy: 245 };
 
 const routes = [
-  { name: "africa-east", path: "M338 205 C365 210 392 221 420 232", reveal: 0.14 },
-  { name: "africa-south", path: "M338 205 C348 256 356 310 354 366", reveal: 0.18 },
-  { name: "europe", path: "M338 205 C348 151 374 105 398 86", reveal: 0.28 },
-  { name: "asia", path: "M338 205 C420 168 516 132 598 124", reveal: 0.38 },
-  { name: "north-america", path: "M338 205 C272 144 194 116 116 116", reveal: 0.48 },
-  { name: "south-america", path: "M338 205 C303 258 260 342 226 398", reveal: 0.58 },
-  { name: "oceania", path: "M338 205 C430 250 548 322 614 358", reveal: 0.68 },
+  { name: "africa-west", path: "M354 245 C330 228 302 216 278 205", reveal: 0.1 },
+  { name: "africa-east", path: "M354 245 C374 232 402 224 420 232", reveal: 0.14 },
+  { name: "africa-south", path: "M354 245 C356 280 360 330 354 366", reveal: 0.18 },
+  { name: "africa-north", path: "M354 245 C360 198 382 154 398 126", reveal: 0.22 },
+  { name: "europe", path: "M354 245 C360 188 376 126 398 86", reveal: 0.3 },
+  { name: "asia", path: "M354 245 C430 202 516 158 598 124", reveal: 0.4 },
+  { name: "north-america", path: "M354 245 C282 174 194 137 116 116", reveal: 0.5 },
+  { name: "south-america", path: "M354 245 C314 292 260 342 226 398", reveal: 0.58 },
+  { name: "oceania", path: "M354 245 C438 278 548 322 614 358", reveal: 0.68 },
 ] as const;
 
 function networkAnimate(
@@ -124,11 +127,13 @@ export default function WankySpectrumNetwork() {
 
         <g aria-hidden="true">
           {[
+            { cx: 278, cy: 205, reveal: 0.1 },
             { cx: 420, cy: 232, reveal: 0.14 },
             { cx: 354, cy: 366, reveal: 0.18 },
-            { cx: 398, cy: 86, reveal: 0.28 },
-            { cx: 598, cy: 124, reveal: 0.38 },
-            { cx: 116, cy: 116, reveal: 0.48 },
+            { cx: 398, cy: 126, reveal: 0.22 },
+            { cx: 398, cy: 86, reveal: 0.3 },
+            { cx: 598, cy: 124, reveal: 0.4 },
+            { cx: 116, cy: 116, reveal: 0.5 },
             { cx: 226, cy: 398, reveal: 0.58 },
             { cx: 614, cy: 358, reveal: 0.68 },
           ].map((node) => (
@@ -138,6 +143,12 @@ export default function WankySpectrumNetwork() {
               <circle className={styles.nodeCore} r="3.5" />
             </g>
           ))}
+        </g>
+
+        <g className={styles.origin} transform={`translate(${nigeriaOrigin.cx} ${nigeriaOrigin.cy})`} aria-label="Network origin">
+          {networkAnimate(reduceMotion, "0;1;1;1;1;1;1", "0;0.035;0.08;0.87;0.91;0.99;1")}
+          <circle className={styles.originHalo} r="15" />
+          <circle className={styles.originCore} r="4" />
         </g>
 
         {!reduceMotion && (
