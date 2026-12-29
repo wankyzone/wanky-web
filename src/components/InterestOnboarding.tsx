@@ -3,19 +3,25 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, Cloud, Code2, Mail, ShieldCheck, Sparkles, Workflow } from "lucide-react";
+import { INTEREST_CATEGORY_LABELS, type InterestCategory } from "@/lib/interest-categories";
 
 const paths = [
-  { id: "ers", name: "ERS", description: "Errand Runner System and marketplace updates", icon: Workflow },
-  { id: "wanky-cloud", name: "Wanky Cloud", description: "Hosting and infrastructure interest", icon: Cloud },
-  { id: "wanky-ai", name: "Wanky AI", description: "AI software, agents, and engineering", icon: Sparkles },
-  { id: "wanky-protect", name: "Wanky Protect", description: "Identity, access management and security initiatives", icon: ShieldCheck },
-  { id: "software-services", name: "Software & engineering", description: "Product development, integrations, or technical work", icon: Code2 },
-  { id: "partnership", name: "Business partnership", description: "Collaboration, strategic partners, or business development", icon: Mail },
-  { id: "investment", name: "Investment opportunities", description: "Investment, funding, or strategic capital conversations", icon: Sparkles },
-  { id: "careers", name: "Careers & opportunities", description: "Work with Wanky or explore professional opportunities", icon: Code2 },
-  { id: "classroom", name: "Wanky Classroom", description: "Learning, training, and educational opportunities", icon: Workflow },
-  { id: "other", name: "Something else", description: "A question or inquiry that does not fit another category", icon: Mail },
-] as const;
+  { id: "ers", name: INTEREST_CATEGORY_LABELS.ers, description: "Errand Runner System and marketplace updates", icon: Workflow },
+  { id: "wanky-cloud", name: INTEREST_CATEGORY_LABELS["wanky-cloud"], description: "Hosting and infrastructure interest", icon: Cloud },
+  { id: "wanky-ai", name: INTEREST_CATEGORY_LABELS["wanky-ai"], description: "AI software, agents, and engineering", icon: Sparkles },
+  { id: "wanky-protect", name: INTEREST_CATEGORY_LABELS["wanky-protect"], description: "Identity, access management and security initiatives", icon: ShieldCheck },
+  { id: "software-services", name: INTEREST_CATEGORY_LABELS["software-services"], description: "Product development, integrations, or technical work", icon: Code2 },
+  { id: "partnership", name: INTEREST_CATEGORY_LABELS.partnership, description: "Collaboration, strategic partners, or business development", icon: Mail },
+  { id: "investment", name: INTEREST_CATEGORY_LABELS.investment, description: "Investment, funding, or strategic capital conversations", icon: Sparkles },
+  { id: "careers", name: INTEREST_CATEGORY_LABELS.careers, description: "Work with Wanky or explore professional opportunities", icon: Code2 },
+  { id: "classroom", name: INTEREST_CATEGORY_LABELS.classroom, description: "Learning, training, and educational opportunities", icon: Workflow },
+  { id: "other", name: INTEREST_CATEGORY_LABELS.other, description: "A question or inquiry that does not fit another category", icon: Mail },
+] as const satisfies readonly {
+  id: InterestCategory;
+  name: string;
+  description: string;
+  icon: typeof Workflow;
+}[];
 
 const goals = ["Get product updates", "Join an early-access or feedback group", "Discuss a project or service", "Explore a partnership", "Ask a question", "Other"];
 const budgets = ["Not sure yet", "No budget yet / just exploring", "Under ₦100,000", "₦100,000–₦500,000", "₦500,000–₦2,000,000", "Above ₦2,000,000", "Prefer not to say"];

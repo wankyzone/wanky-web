@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
+import { normalizeInterestSelection } from "../../../lib/interest-categories";
 
 export const runtime = "nodejs";
 
-const allowedProducts = new Set(["ers", "wanky-cloud", "wanky-ai", "wanky-protect", "software-services", "partnership", "investment", "careers", "classroom", "other"]);
 const allowedGoals = new Set(["Get product updates", "Join an early-access or feedback group", "Discuss a project or service", "Explore a partnership", "Ask a question", "Other"]);
 const clean = (value: unknown, max: number) => typeof value === "string" ? value.trim().slice(0, max) : "";
 
@@ -44,10 +44,9 @@ export async function POST(request: NextRequest) {
     // Quietly accept honeypot submissions without storing or emailing them.
     if (clean(body.website, 200)) return NextResponse.json({ ok: true });
 
-    const rawInterests: unknown[] = Array.isArray(body.interests) ? body.interests : [body.product];
-    const validInterests = rawInterests.every((value): value is string => typeof value === "string" && allowedProducts.has(value.trim()));
-    const interests = validInterests ? [...new Set(rawInterests.map((value) => (value as string).trim()))] : [];
-    const product = clean(body.product, 60) || interests[0] || "";
+    const selection = normalizeInterestSelection(body);
+    const interests = selection?.interests ?? [];
+    const product = selection?.product ?? "";
     const name = clean(body.name, 120);
     const email = clean(body.email, 254).toLowerCase();
     const organization = clean(body.organization, 180);
@@ -58,7 +57,7 @@ export async function POST(request: NextRequest) {
     const budget = clean(body.budget, 80);
     const updatesConsent = body.updatesConsent === true;
 
-    if (!validInterests || interests.length === 0 || !allowedProducts.has(product) || !allowedGoals.has(goal) || name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!selection || !allowedGoals.has(goal) || name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: "Please check your product choice, name, goal, and email address." }, { status: 400 });
     }
 

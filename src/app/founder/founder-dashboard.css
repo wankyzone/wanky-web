@@ -1,0 +1,148 @@
+[data-founder-dashboard] {
+  --fd-page: #09090b;
+  --fd-surface: #141418;
+  --fd-surface-muted: #1d1d22;
+  --fd-text: #fafafa;
+  --fd-muted: #a1a1aa;
+  --fd-subtle: #71717a;
+  --fd-border: rgb(255 255 255 / 10%);
+  --fd-control: #09090b;
+  --fd-accent: #fbcfe8;
+  --fd-danger: #fecaca;
+  --fd-danger-surface: #450a0a;
+  --fd-danger-border: #7f1d1d;
+  --fd-warning: #fde68a;
+  --fd-success: #a7f3d0;
+  min-height: 100vh;
+  color-scheme: dark;
+  color: var(--fd-text);
+  background: var(--fd-page);
+}
+
+[data-founder-dashboard] :focus-visible,
+[data-founder-login] :focus-visible {
+  outline: 2px solid var(--wanky-pink);
+  outline-offset: 3px;
+}
+
+body:has([data-founder-dashboard]) > header,
+body:has([data-founder-dashboard]) > footer,
+body:has([data-founder-login]) > header,
+body:has([data-founder-login]) > footer {
+  display: none;
+}
+
+body:has([data-founder-dashboard]),
+body:has([data-founder-login]) {
+  background: #09090b;
+}
+
+[data-founder-dashboard][data-theme="light"] {
+  --fd-page: #f5f6f8;
+  --fd-surface: #ffffff;
+  --fd-surface-muted: #eef0f3;
+  --fd-text: #18181b;
+  --fd-muted: #52525b;
+  --fd-subtle: #71717a;
+  --fd-border: #e4e4e7;
+  --fd-control: #ffffff;
+  --fd-accent: #9d174d;
+  --fd-danger: #991b1b;
+  --fd-danger-surface: #fef2f2;
+  --fd-danger-border: #fecaca;
+  --fd-warning: #92400e;
+  --fd-success: #047857;
+  color-scheme: light;
+}
+
+[data-founder-dashboard][data-theme="light"] [class~="bg-[#09090b]"],
+[data-founder-dashboard][data-theme="light"] [class~="bg-[#121215]"] {
+  background-color: var(--fd-page) !important;
+}
+
+[data-founder-dashboard][data-theme="light"] [class~="bg-white/[0.04]"],
+[data-founder-dashboard][data-theme="light"] [class~="bg-white/[0.03]"] {
+  background-color: var(--fd-surface) !important;
+}
+
+[data-founder-dashboard][data-theme="light"] [class~="bg-black"] {
+  background-color: var(--fd-control) !important;
+}
+
+[data-founder-dashboard][data-theme="light"] [class~="text-white"] {
+  color: var(--fd-text) !important;
+}
+
+[data-founder-dashboard][data-theme="light"] [class~="text-zinc-300"],
+[data-founder-dashboard][data-theme="light"] [class~="text-zinc-400"] {
+  color: var(--fd-muted) !important;
+}
+
+[data-founder-dashboard][data-theme="light"] [class~="text-zinc-500"] {
+  color: var(--fd-subtle) !important;
+}
+
+[data-founder-dashboard][data-theme="light"] [class~="border-white/10"],
+[data-founder-dashboard][data-theme="light"] [class~="border-white/15"] {
+  border-color: var(--fd-border) !important;
+}
+
+[data-founder-dashboard][data-theme="light"] [class~="hover:bg-white/[0.035]"]:hover {
+  background-color: var(--fd-surface-muted) !important;
+}
+
+@media (prefers-color-scheme: light) {
+  [data-founder-dashboard][data-theme="system"] {
+    --fd-page: #f5f6f8;
+    --fd-surface: #ffffff;
+    --fd-surface-muted: #eef0f3;
+    --fd-text: #18181b;
+    --fd-muted: #52525b;
+    --fd-subtle: #71717a;
+    --fd-border: #e4e4e7;
+    --fd-control: #ffffff;
+    --fd-accent: #9d174d;
+    --fd-danger: #991b1b;
+    --fd-danger-surface: #fef2f2;
+    --fd-danger-border: #fecaca;
+    --fd-warning: #92400e;
+    --fd-success: #047857;
+    color-scheme: light;
+  }
+
+  [data-founder-dashboard][data-theme="system"] [class~="bg-[#09090b]"],
+  [data-founder-dashboard][data-theme="system"] [class~="bg-[#121215]"] {
+    background-color: var(--fd-page) !important;
+  }
+
+  [data-founder-dashboard][data-theme="system"] [class~="bg-white/[0.04]"],
+  [data-founder-dashboard][data-theme="system"] [class~="bg-white/[0.03]"] {
+    background-color: var(--fd-surface) !important;
+  }
+
+  [data-founder-dashboard][data-theme="system"] [class~="bg-black"] {
+    background-color: var(--fd-control) !important;
+  }
+
+  [data-founder-dashboard][data-theme="system"] [class~="text-white"] {
+    color: var(--fd-text) !important;
+  }
+
+  [data-founder-dashboard][data-theme="system"] [class~="text-zinc-300"],
+  [data-founder-dashboard][data-theme="system"] [class~="text-zinc-400"] {
+    color: var(--fd-muted) !important;
+  }
+
+  [data-founder-dashboard][data-theme="system"] [class~="text-zinc-500"] {
+    color: var(--fd-subtle) !important;
+  }
+
+  [data-founder-dashboard][data-theme="system"] [class~="border-white/10"],
+  [data-founder-dashboard][data-theme="system"] [class~="border-white/15"] {
+    border-color: var(--fd-border) !important;
+  }
+
+  [data-founder-dashboard][data-theme="system"] [class~="hover:bg-white/[0.035]"]:hover {
+    background-color: var(--fd-surface-muted) !important;
+  }
+}

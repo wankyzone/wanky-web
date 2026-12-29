@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { hasFounderSession } from "@/lib/founder-auth";
-import { hasValidFounderOrigin, readFounderJson } from "@/lib/founder-request";
+import { hasFounderSession } from "../../../../lib/founder-auth";
+import { hasValidFounderOrigin, readFounderJson } from "../../../../lib/founder-request";
 
 export const runtime = "nodejs";
 const statuses = new Set(["new", "reviewing", "contacted", "qualified", "closed", "spam"]);
