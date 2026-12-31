@@ -4,6 +4,8 @@ import {
   Banknote,
   BriefcaseBusiness,
   CheckSquare,
+  ChevronLeft,
+  ChevronRight,
   Inbox,
   LayoutDashboard,
   LogOut,
@@ -11,6 +13,8 @@ import {
   Menu,
   Moon,
   Package,
+  PanelRightClose,
+  PanelRightOpen,
   Server,
   Settings,
   ShieldCheck,
@@ -22,6 +26,9 @@ import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useSyncExternalStore, useState } from "react";
 import { WankyMark } from "@/components/WankyMark";
+import JavexFounderIntelligence, {
+  JavexMobileDisclosure,
+} from "@/components/founder/JavexFounderIntelligence";
 
 type ThemePreference = "system" | "light" | "dark";
 
@@ -63,7 +70,7 @@ const navigation: { name: string; items: NavigationItem[] }[] = [
   {
     name: "Workspace",
     items: [
-      { label: "Overview", href: "/founder", icon: LayoutDashboard },
+      { label: "Command Center", href: "/founder", icon: LayoutDashboard },
       { label: "Products", href: "/founder#products", icon: Package },
       { label: "Projects", planned: true, icon: BriefcaseBusiness },
       { label: "Action centre", href: "/founder#action-centre", icon: CheckSquare },
@@ -89,7 +96,7 @@ const navigation: { name: string; items: NavigationItem[] }[] = [
 ];
 
 function pageTitle(pathname: string) {
-  return pathname === "/founder/newsletter" ? "Newsletter operations" : "Executive overview";
+  return pathname === "/founder/newsletter" ? "Newsletter operations" : "Command Center";
 }
 
 export default function FounderDashboardShell({
@@ -99,7 +106,9 @@ export default function FounderDashboardShell({
 }>) {
   const pathname = usePathname();
   const router = useRouter();
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileNavigationOpen, setMobileNavigationOpen] = useState(false);
+  const [javexCollapsed, setJavexCollapsed] = useState(true);
   const [logoutError, setLogoutError] = useState("");
   const [loggingOut, setLoggingOut] = useState(false);
   const theme = useSyncExternalStore(
@@ -129,18 +138,20 @@ export default function FounderDashboardShell({
     }
   }
 
-  function renderNavigation() {
+  function renderNavigation(compact = false) {
     return navigation.map((group) => (
       <section key={group.name} aria-label={group.name}>
-        <h2 className="px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--fd-subtle)]">
+        <h2 className={`px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--fd-subtle)] ${compact ? "sr-only" : ""}`}>
           {group.name}
         </h2>
         <ul className="mt-2 space-y-1">
           {group.items.map(({ label, href, planned, icon: Icon }) => {
-            const active =
-              (label === "Overview" && pathname === "/founder" && hash !== "#enquiries") ||
-              (label === "Enquiries" && pathname === "/founder" && hash === "#enquiries") ||
-              (label === "Newsletter" && pathname === "/founder/newsletter");
+            const targetHash = href?.startsWith("/founder#") ? href.slice("/founder".length) : "";
+            const active = href === "/founder"
+              ? pathname === "/founder" && !hash
+              : targetHash
+                ? pathname === "/founder" && hash === targetHash
+                : pathname === href;
 
             return (
               <li key={label}>
@@ -148,28 +159,32 @@ export default function FounderDashboardShell({
                   <Link
                     href={href}
                     aria-current={active ? "page" : undefined}
+                    aria-label={compact ? label : undefined}
+                    title={compact ? label : undefined}
                     onClick={() => setMobileNavigationOpen(false)}
                     className={`flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
                       active
                         ? "bg-pink-400/15 font-semibold text-[var(--fd-accent)]"
                         : "text-[var(--fd-muted)] hover:bg-[var(--fd-surface-muted)] hover:text-[var(--fd-text)]"
-                    }`}
+                    } ${compact ? "justify-center px-0" : ""}`}
                   >
                     <Icon aria-hidden="true" size={17} />
-                    <span>{label}</span>
+                    <span className={compact ? "sr-only" : ""}>{label}</span>
                   </Link>
                 ) : (
                   <div
                     aria-disabled="true"
-                    className="flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm text-[var(--fd-subtle)]"
+                    title={compact ? `${label} — planned` : undefined}
+                    className={`flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm text-[var(--fd-subtle)] ${compact ? "justify-center px-0" : ""}`}
                   >
                     <Icon aria-hidden="true" size={17} />
-                    <span className="flex-1">{label}</span>
-                    {planned && (
+                    <span className={compact ? "sr-only" : "flex-1"}>{label}</span>
+                    {planned && !compact && (
                       <span className="rounded-full border border-[var(--fd-border)] px-2 py-0.5 text-[9px] uppercase tracking-wide">
                         Planned
                       </span>
                     )}
+                    {planned && compact && <span className="sr-only">Planned</span>}
                   </div>
                 )}
               </li>
@@ -182,26 +197,43 @@ export default function FounderDashboardShell({
 
   return (
     <div data-founder-dashboard data-theme={theme}>
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-[var(--fd-border)] bg-[var(--fd-surface)] px-4 py-5 lg:flex">
-        <Link href="/founder" className="flex items-center gap-3 rounded-lg px-2 py-2">
+      <aside className={`fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-[var(--fd-border)] bg-[var(--fd-surface)] py-5 transition-[width] duration-200 motion-reduce:transition-none lg:flex ${
+        sidebarCollapsed ? "w-[4.5rem] px-2" : "w-64 px-4"
+      }`}>
+        <Link
+          href="/founder"
+          aria-label="Wanky Technologies Command Center"
+          title={sidebarCollapsed ? "Wanky Technologies" : undefined}
+          className={`flex items-center gap-3 rounded-lg py-2 ${sidebarCollapsed ? "justify-center px-0" : "px-2"}`}
+        >
           <WankyMark size={38} />
-          <span>
+          <span className={sidebarCollapsed ? "sr-only" : ""}>
             <span className="block text-sm font-bold text-[var(--fd-text)]">Wanky</span>
             <span className="block text-[10px] uppercase tracking-[0.18em] text-[var(--fd-muted)]">
               Technologies
             </span>
           </span>
         </Link>
-        <p className="mb-6 mt-6 px-3 text-xs text-[var(--fd-subtle)]">Founder control centre</p>
-        <nav aria-label="Founder dashboard" className="flex-1 space-y-6 overflow-y-auto">
-          {renderNavigation()}
+        <p className={`mb-6 mt-6 px-3 text-xs text-[var(--fd-subtle)] ${sidebarCollapsed ? "sr-only" : ""}`}>
+          Founder control centre
+        </p>
+        <nav
+          id="founder-desktop-navigation"
+          aria-label="Founder dashboard"
+          className="flex-1 space-y-6 overflow-y-auto"
+        >
+          {renderNavigation(sidebarCollapsed)}
         </nav>
-        <div className="mt-4 border-t border-[var(--fd-border)] px-3 pt-4 text-xs text-[var(--fd-subtle)]">
-          Private workspace
-        </div>
+        {!sidebarCollapsed && (
+          <div className="mt-4 border-t border-[var(--fd-border)] px-3 pt-4 text-xs text-[var(--fd-subtle)]">
+            Private workspace
+          </div>
+        )}
       </aside>
 
-      <main className="min-h-screen min-w-0 lg:pl-64">
+      <main className={`min-h-screen min-w-0 transition-[padding] duration-200 motion-reduce:transition-none ${
+        sidebarCollapsed ? "lg:pl-[4.5rem]" : "lg:pl-64"
+      }`}>
         <header className="sticky top-0 z-20 border-b border-[var(--fd-border)] bg-[var(--fd-surface)]/95 backdrop-blur">
           <div className="flex min-h-[72px] items-center justify-between gap-3 px-4 sm:px-7">
             <div className="flex min-w-0 items-center gap-3">
@@ -217,6 +249,20 @@ export default function FounderDashboardShell({
                   <X aria-hidden="true" size={19} />
                 ) : (
                   <Menu aria-hidden="true" size={19} />
+                )}
+              </button>
+              <button
+                type="button"
+                aria-controls="founder-desktop-navigation"
+                aria-expanded={!sidebarCollapsed}
+                aria-label={sidebarCollapsed ? "Expand company navigation" : "Collapse company navigation"}
+                onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
+                className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--fd-border)] text-[var(--fd-text)] hover:bg-[var(--fd-surface-muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 lg:inline-flex"
+              >
+                {sidebarCollapsed ? (
+                  <ChevronRight aria-hidden="true" size={18} />
+                ) : (
+                  <ChevronLeft aria-hidden="true" size={18} />
                 )}
               </button>
               <div className="min-w-0">
@@ -245,6 +291,20 @@ export default function FounderDashboardShell({
                 <option value="dark">Dark</option>
               </select>
               <Moon aria-hidden="true" className="hidden text-[var(--fd-muted)] sm:block" size={16} />
+              <button
+                type="button"
+                aria-controls="javex-desktop-content"
+                aria-expanded={!javexCollapsed}
+                aria-label={javexCollapsed ? "Expand Javex intelligence panel" : "Collapse Javex intelligence panel"}
+                onClick={() => setJavexCollapsed((collapsed) => !collapsed)}
+                className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--fd-border)] text-[var(--fd-text)] hover:bg-[var(--fd-surface-muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 xl:inline-flex"
+              >
+                {javexCollapsed ? (
+                  <PanelRightOpen aria-hidden="true" size={18} />
+                ) : (
+                  <PanelRightClose aria-hidden="true" size={18} />
+                )}
+              </button>
               <button
                 type="button"
                 aria-label={loggingOut ? "Signing out of Founder Dashboard" : "Sign out of Founder Dashboard"}
@@ -280,7 +340,15 @@ export default function FounderDashboardShell({
             {logoutError}
           </p>
         )}
-        <div className="mx-auto max-w-[1600px] px-4 py-6 sm:px-7 sm:py-8">{children}</div>
+        <div className="mx-auto max-w-[1900px] px-4 py-6 sm:px-7 sm:py-8">
+          <JavexMobileDisclosure />
+          <div className={`grid min-w-0 items-start ${javexCollapsed ? "" : "gap-6 xl:grid-cols-[minmax(0,1fr)_auto]"}`}>
+            <section aria-label={title} className="min-w-0">
+              {children}
+            </section>
+            <JavexFounderIntelligence collapsed={javexCollapsed} />
+          </div>
+        </div>
       </main>
     </div>
   );

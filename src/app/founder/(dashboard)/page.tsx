@@ -35,6 +35,81 @@ const portfolio = [
 ];
 const pretty = (status: string) => status.charAt(0).toUpperCase() + status.slice(1);
 
+function ExecutiveFilters() {
+  const [period, setPeriod] = useState("All time");
+  const [product, setProduct] = useState("All products");
+  const [currency, setCurrency] = useState("All currencies");
+
+  return (
+    <section
+      aria-label="Executive reporting filters"
+      className="rounded-2xl border border-[var(--fd-border)] bg-[var(--fd-surface)] p-4 sm:p-5"
+    >
+      <div className="grid gap-4 sm:grid-cols-3">
+        <label className="text-xs font-medium text-[var(--fd-muted)]">
+          Reporting period
+          <select
+            value={period}
+            onChange={(event) => setPeriod(event.target.value)}
+            className="mt-2 block h-11 w-full rounded-xl border border-[var(--fd-border)] bg-[var(--fd-control)] px-3 text-sm text-[var(--fd-text)]"
+          >
+            {["All time", "Last 7 days", "Last 30 days", "This quarter", "Year to date"].map((option) => (
+              <option key={option}>{option}</option>
+            ))}
+          </select>
+        </label>
+        <label className="text-xs font-medium text-[var(--fd-muted)]">
+          Product
+          <select
+            value={product}
+            onChange={(event) => setProduct(event.target.value)}
+            className="mt-2 block h-11 w-full rounded-xl border border-[var(--fd-border)] bg-[var(--fd-control)] px-3 text-sm text-[var(--fd-text)]"
+          >
+            {["All products", ...portfolio].map((option) => (
+              <option key={option}>{option}</option>
+            ))}
+          </select>
+        </label>
+        <label className="text-xs font-medium text-[var(--fd-muted)]">
+          Currency
+          <select
+            value={currency}
+            onChange={(event) => setCurrency(event.target.value)}
+            className="mt-2 block h-11 w-full rounded-xl border border-[var(--fd-border)] bg-[var(--fd-control)] px-3 text-sm text-[var(--fd-text)]"
+          >
+            {["All currencies", "NGN", "USD"].map((option) => (
+              <option key={option}>{option}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <p className="mt-3 text-xs leading-5 text-[var(--fd-subtle)]">
+        Filter controls are a visual foundation only; no reporting source is connected.
+      </p>
+    </section>
+  );
+}
+
+function UnavailableMetric({
+  id,
+  title,
+  value,
+  description,
+}: {
+  id?: string;
+  title: string;
+  value: string;
+  description: string;
+}) {
+  return (
+    <article id={id} className="scroll-mt-24 rounded-2xl border border-[var(--fd-border)] bg-[var(--fd-surface)] p-5">
+      <p className="text-sm text-[var(--fd-muted)]">{title}</p>
+      <p className="mt-4 text-xl font-semibold text-[var(--fd-text)]">{value}</p>
+      <p className="mt-2 text-xs leading-5 text-[var(--fd-subtle)]">{description}</p>
+    </article>
+  );
+}
+
 function ProductDirectory() {
   return (
     <section
@@ -180,44 +255,52 @@ export default function FounderDashboardPage() {
 
   return (
     <div className="space-y-7">
+      <ExecutiveFilters />
       <section aria-labelledby="executive-summary-title">
         <div className="mb-4">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--fd-accent)]">
-            Company snapshot
+            Wanky Technologies
           </p>
           <h2 id="executive-summary-title" className="mt-2 text-xl font-semibold">
-            Executive overview
+            Executive intelligence
           </h2>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--fd-muted)]">
+            Verified business reporting will appear here when approved data sources are connected.
+          </p>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <article id="revenue" className="scroll-mt-24 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-            <p className="text-sm text-zinc-400">Company revenue</p>
-            <p className="mt-3 text-2xl font-semibold">Unavailable</p>
-            <p className="mt-2 text-xs leading-5 text-zinc-500">
-              No verified company revenue source is connected. ERS customer wallet funds are not company revenue.
-            </p>
-          </article>
-          <article id="customers" className="scroll-mt-24 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-            <p className="text-sm text-zinc-400">Customers</p>
-            <p className="mt-3 text-2xl font-semibold">Unavailable</p>
-            <p className="mt-2 text-xs leading-5 text-zinc-500">
-              No verified company-wide customer source is connected. Enquiries are not counted as customers.
-            </p>
-          </article>
-          <article className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-            <p className="text-sm text-zinc-400">Product portfolio</p>
-            <p className="mt-3 text-2xl font-semibold">{portfolio.length} products listed</p>
-            <p className="mt-2 text-xs leading-5 text-zinc-500">
-              Product deployment and operating status are not connected.
-            </p>
-          </article>
-          <article className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-            <p className="text-sm text-zinc-400">Operational health</p>
-            <p className="mt-3 text-2xl font-semibold">Not connected</p>
-            <p className="mt-2 text-xs leading-5 text-zinc-500">
-              No verified operational health feeds are connected.
-            </p>
-          </article>
+        <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-3">
+          <UnavailableMetric
+            id="revenue"
+            title="Company revenue"
+            value="Unavailable"
+            description="No verified company revenue source is connected. ERS wallet deposits, escrow funds and runner liabilities are not Wanky revenue."
+          />
+          <UnavailableMetric
+            title="Recurring revenue"
+            value="Unavailable"
+            description="No verified recurring-revenue source is connected."
+          />
+          <UnavailableMetric
+            id="customers"
+            title="Customers"
+            value="Unavailable"
+            description="No verified company-wide customer source is connected. Enquiries are not counted as customers."
+          />
+          <UnavailableMetric
+            title="Payment outcomes"
+            value="Unavailable"
+            description="No verified payment event source is connected."
+          />
+          <UnavailableMetric
+            title="Product performance"
+            value="Not connected"
+            description="Product activity and performance data are not connected."
+          />
+          <UnavailableMetric
+            title="Operational health"
+            value="Not connected"
+            description="No verified operational health feeds are connected."
+          />
         </div>
       </section>
 

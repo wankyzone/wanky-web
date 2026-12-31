@@ -146,3 +146,18 @@ body:has([data-founder-login]) {
     background-color: var(--fd-surface-muted) !important;
   }
 }
+
+[data-founder-dashboard] details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-founder-dashboard] *,
+  [data-founder-dashboard] *::before,
+  [data-founder-dashboard] *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
