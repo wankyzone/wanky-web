@@ -109,7 +109,7 @@ export default function FounderNewsletterPage() {
       <div className="grid gap-4 md:grid-cols-[0.8fr_1.2fr]">
         <article className="rounded-2xl border border-[var(--fd-border)] bg-[var(--fd-surface)] p-5">
           <p className="text-sm text-[var(--fd-muted)]">Eligible newsletter audience</p>
-          <p className="mt-3 text-4xl font-semibold">
+          <p className="mt-3 font-mono text-4xl font-semibold tabular-nums">
             {loading ? "…" : audience?.confirmedRecipients ?? "—"}
           </p>
           <p className="mt-3 text-sm leading-6 text-[var(--fd-muted)]">

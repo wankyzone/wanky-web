@@ -305,7 +305,7 @@ export default function PlatformPage() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="font-semibold">{item.title}</h3>
-                    <p className="mt-1 text-sm text-zinc-400">{item.detail}</p>
+                    <p className="mt-1 font-mono text-sm text-zinc-400">{item.detail}</p>
                   </div>
                   <span className="font-mono text-xs text-zinc-600">
                     0{index + 1}

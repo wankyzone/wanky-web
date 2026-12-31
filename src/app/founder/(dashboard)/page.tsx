@@ -104,7 +104,7 @@ function UnavailableMetric({
   return (
     <article id={id} className="scroll-mt-24 rounded-2xl border border-[var(--fd-border)] bg-[var(--fd-surface)] p-5">
       <p className="text-sm text-[var(--fd-muted)]">{title}</p>
-      <p className="mt-4 text-xl font-semibold text-[var(--fd-text)]">{value}</p>
+      <p className="mt-4 font-mono text-xl font-semibold tabular-nums text-[var(--fd-text)]">{value}</p>
       <p className="mt-2 text-xs leading-5 text-[var(--fd-subtle)]">{description}</p>
     </article>
   );
@@ -321,7 +321,7 @@ export default function FounderDashboardPage() {
               <p className="font-medium">New interest submissions</p>
               <p className="mt-1 text-xs text-zinc-400">{actionDescription}</p>
             </div>
-            <span className="text-2xl font-semibold tabular-nums" aria-label={`${actionCount} new submissions`}>
+            <span className="font-mono text-2xl font-semibold tabular-nums" aria-label={`${actionCount} new submissions`}>
               {actionCount}
             </span>
           </div>
@@ -413,7 +413,7 @@ export default function FounderDashboardPage() {
                       {formatInterestLabels(row.interests, row.product)}
                     </td>
                     <td className="max-w-56 px-5 py-4 text-zinc-300">{row.goal}</td>
-                    <td className="whitespace-nowrap px-5 py-4 text-zinc-400">{new Date(row.created_at).toLocaleDateString()}</td>
+                    <td className="whitespace-nowrap px-5 py-4 font-mono text-zinc-400">{new Date(row.created_at).toLocaleDateString()}</td>
                     <td className="px-5 py-4">
                       <select
                         aria-label={`Status for ${row.name}`}
@@ -491,7 +491,7 @@ export default function FounderDashboardPage() {
               ].map(([label, value]) => (
                 <div key={label}>
                   <dt className="text-xs text-zinc-500">{label}</dt>
-                  <dd className="mt-1 break-words text-sm">{value || "Not provided"}</dd>
+                  <dd className={`mt-1 break-words text-sm ${label === "Received" ? "font-mono tabular-nums" : ""}`}>{value || "Not provided"}</dd>
                 </div>
               ))}
             </dl>

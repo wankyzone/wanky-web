@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @import "../../public/brand/wanky/brand/colors.css";
 
+@theme inline {
+  --font-sans: var(--font-wanky-ui), "Space Grotesk", system-ui, sans-serif;
+  --font-mono: var(--font-wanky-data), "IBM Plex Mono", ui-monospace,
+    "SFMono-Regular", Menlo, monospace;
+}
+
 :root {
   color-scheme: light;
   --public-page: #ffffff;

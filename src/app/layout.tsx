@@ -1,10 +1,27 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 
-const inter = Inter({ subsets: ["latin"], display: "swap" });
+const spaceGrotesk = localFont({
+  src: "./fonts/SpaceGrotesk-Variable.woff2",
+  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
+  variable: "--font-wanky-ui",
+  weight: "400 700",
+});
+
+const ibmPlexMono = localFont({
+  src: [
+    { path: "./fonts/IBMPlexMono-Regular.woff2", weight: "400" },
+    { path: "./fonts/IBMPlexMono-Medium.woff2", weight: "500" },
+  ],
+  display: "swap",
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+  preload: false,
+  variable: "--font-wanky-data",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://wankysoftware.com"),
@@ -48,9 +65,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${ibmPlexMono.variable} scroll-smooth`}
+    >
       <body
-        className={`${inter.className} antialiased selection:bg-[var(--wanky-pink)] selection:text-[var(--wanky-near-black)]`}
+        className="font-sans antialiased selection:bg-[var(--wanky-pink)] selection:text-[var(--wanky-near-black)]"
       >
         <SiteHeader />
         {children}
